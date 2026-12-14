@@ -3,11 +3,21 @@
  * GA_ID 미설정 또는 gtag 미로드 시 조용히 무시 — 오류를 발생시키지 않는다.
  */
 export function trackEvent(name: string, params?: Record<string, unknown>) {
-  if (typeof window === 'undefined') return;
+  const measurementId = process.env.NEXT_PUBLIC_GA_ID;
+  if (typeof window === 'undefined' || !measurementId) return;
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
   if (typeof gtag === 'function') {
     try {
-      gtag('event', name, params || {});
+      // 정해진 화면 위치만 허용하고 주소, 상담 정보 등 임의의 속성은 제외한다.
+      const location = params?.location;
+      const allowed = ['nav_desktop', 'nav_mobile', 'contact', 'footer', 'action_bar',
+        'attorney_profile', 'pyeongtaek_info', 'pyeongtaek_cta', 'service_area',
+        'not_found', 'guide_cta', 'practice_cta'];
+      gtag('event', name, {
+        send_to: measurementId,
+        ...(name === 'call_click' ? { event_category: 'contact' } : {}),
+        ...(typeof location === 'string' && allowed.includes(location) ? { location } : {}),
+      });
     } catch {
       // 측정 실패와 관계없이 방문자의 동작을 계속 처리한다.
     }
@@ -71,12 +81,6 @@ export function trackNaverConversion(type: NaverConversion['type'], id?: string)
  * @param location 클릭이 일어난 UI 지점 (action_bar, footer, practice_cta 등)
  */
 export function trackCallClick(location: string) {
-  trackEvent('call_click', {
-    event_category: 'contact',
-    // 어느 페이지에서 걸었는지 — Google Ads 전환 분석의 기준 축
-    event_label: typeof window !== 'undefined' ? window.location.pathname : '',
-    // 어느 UI 지점에서 걸었는지 (기존 배선에서 이어받은 축)
-    location,
-  });
+  trackEvent('call_click', { location });
   trackNaverConversion('custom001');
 }
