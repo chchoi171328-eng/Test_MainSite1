@@ -3,8 +3,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, ChevronUp } from 'lucide-react';
+import { Menu, Phone, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { Logo } from './Logo';
+import { CallLink } from './CallLink';
+import { ORG } from '../lib/organization';
 import { trackEvent } from '../lib/analytics';
 
 interface NavLink {
@@ -181,13 +183,13 @@ export const Navigation: React.FC = () => {
 
   return (
     <nav className={navClasses} ref={navRef}>
-      <div className="container mx-auto px-6 md:px-12 flex justify-between items-center relative">
+      <div className={`container mx-auto px-6 flex justify-between items-center relative ${isHome ? 'md:px-8 lg:px-5 xl:px-12' : 'md:px-12'}`}>
         <Link href="/" className="z-50 text-left relative">
           <Logo className="h-10 w-10 md:h-12 md:w-12" textClassName={logoTextClass} />
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-8">
+        <div className={`hidden lg:flex items-center ${isHome ? 'gap-3 xl:gap-6 2xl:gap-8' : 'space-x-8'}`}>
           {NAV_ITEMS.map((item) => (
             <div
               key={item.label}
@@ -329,14 +331,35 @@ export const Navigation: React.FC = () => {
               )}
             </div>
           ))}
-          <Link
-            href="/consultation"
-            onClick={() => trackEvent('booking_click', { location: 'nav_desktop' })}
-            className="tracking-wide inline-flex items-center justify-center font-bold transition-all duration-300 rounded-sm bg-brand-gold text-white hover:bg-yellow-700 shadow-lg hover:shadow-xl hover:scale-105 px-4 py-2 text-sm"
-          >
-            상담 예약
-          </Link>
+          {!isHome && (
+            <Link
+              href="/consultation"
+              onClick={() => trackEvent('booking_click', { location: 'nav_desktop' })}
+              className="tracking-wide inline-flex items-center justify-center font-bold transition-all duration-300 rounded-sm bg-brand-gold text-white hover:bg-yellow-700 shadow-lg hover:shadow-xl hover:scale-105 px-4 py-2 text-sm"
+            >
+              상담 예약
+            </Link>
+          )}
         </div>
+
+        {isHome && (
+          <div className="hidden shrink-0 items-center gap-4 text-sm md:flex md:max-lg:ml-auto md:max-lg:mr-6 lg:gap-3 xl:gap-5">
+            <CallLink
+              location="nav_desktop"
+              className={`inline-flex min-h-11 items-center gap-1.5 font-semibold hover:underline underline-offset-4 ${isTransparent ? 'text-white' : 'text-[#1e3a5f]'}`}
+            >
+              <Phone size={15} aria-hidden="true" />
+              {ORG.telephone}
+            </CallLink>
+            <Link
+              href="/consultation"
+              onClick={() => trackEvent('booking_click', { location: 'nav_desktop' })}
+              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-[#d2b18b] px-4 font-semibold text-[#182331] transition-colors hover:bg-[#dfc19f]"
+            >
+              상담 신청
+            </Link>
+          </div>
+        )}
 
         {/* Mobile Menu Button */}
         <button
@@ -485,7 +508,7 @@ export const Navigation: React.FC = () => {
                 }}
                 className="text-2xl font-serif text-brand-gold font-bold hover:text-yellow-700 mt-4"
               >
-                상담 예약
+                {isHome ? '상담 신청' : '상담 예약'}
               </Link>
             </div>
           </div>

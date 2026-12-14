@@ -12,6 +12,11 @@ html:has(#situations:target, #eviction:target) {
   scroll-behavior: auto;
 }
 
+html:has(#consultation-info[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: 'Noto Sans KR', sans-serif;
 }
