@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import { homeHeading } from '../app/(public)/fonts/home';
 
 export const Hero: React.FC = () => {
   return (
@@ -21,9 +22,9 @@ export const Hero: React.FC = () => {
       </div>
 
       <div className="container relative z-10 px-6 md:px-12 text-center text-white">
-        <div className="animate-fade-in-up">
+        <div>
           <h1
-            className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight mb-6 break-keep"
+            className={`${homeHeading.className} text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 break-keep`}
             style={{ textShadow: '0 2px 22px rgba(10,14,22,.45)' }}
           >
             모든 사건을 <br className="md:hidden" />

@@ -107,6 +107,7 @@ export default function PyeongtaekPage() {
             {/* Map */}
             <div className="h-80 lg:h-auto min-h-[320px] w-full bg-gray-200 rounded-sm overflow-hidden relative shadow-lg">
               <iframe
+                loading="lazy"
                 width="100%"
                 height="100%"
                 frameBorder="0"

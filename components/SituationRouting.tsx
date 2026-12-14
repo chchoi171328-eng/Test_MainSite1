@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { homeHeading } from '../app/(public)/fonts/home';
 
 /**
  * 홈 "어떤 상황이신가요?" 섹션 (라우팅 지침 작업 1, 방식 A)
@@ -23,12 +24,12 @@ const SITUATIONS: { text: string; field: string | null; href: string }[] = [
 
 export const SituationRouting: React.FC = () => {
   return (
-    <section className="py-16 md:py-20 bg-white">
+    <section id="situations" aria-labelledby="situations-heading" className="scroll-mt-16 md:scroll-mt-[72px] py-16 md:py-20 bg-white">
       <div className="container mx-auto px-6 md:px-12">
         <p className="font-serif text-xs md:text-sm tracking-[0.25em] uppercase text-brand-gold mb-2 md:mb-3">
           How Can We Help
         </p>
-        <h2 className="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-3 break-keep">
+        <h2 id="situations-heading" className={`${homeHeading.className} text-3xl md:text-4xl font-bold text-brand-dark mb-3 break-keep`}>
           어떤 상황이신가요?
         </h2>
         <p className="text-gray-500 mb-8 break-keep">지금 상황과 가장 가까운 문장을 선택하세요.</p>
@@ -39,6 +40,7 @@ export const SituationRouting: React.FC = () => {
               <li key={s.text} className="border-b border-gray-100">
                 <Link
                   href={s.href}
+                  prefetch={false}
                   className="flex items-center justify-between gap-4 py-4 min-h-[44px] px-2 -mx-2 hover:bg-brand-light/60 transition-colors group"
                 >
                   <span className="text-[15px] font-medium text-brand-dark break-keep">{s.text}</span>

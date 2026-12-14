@@ -68,7 +68,8 @@ export const Contact: React.FC = () => {
 
           {/* Google Map Section */}
           <div className="h-80 md:h-[500px] w-full bg-gray-200 rounded-sm overflow-hidden relative shadow-2xl border-4 border-white/5">
-             <iframe 
+             <iframe
+                loading="lazy"
                 width="100%" 
                 height="100%" 
                 frameBorder="0" 

@@ -116,7 +116,9 @@ export const Navigation: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    // 해시로 바로 방문하면 React가 연결되기 전에 이미 스크롤이 끝날 수 있다.
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 

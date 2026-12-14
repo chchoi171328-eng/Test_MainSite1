@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   PracticeHeader,
   PSection,
@@ -116,10 +117,20 @@ export default async function RealEstatePage() {
           아래는 임대인과 임차인, 매도인과 매수인, 토지와 건물 어느 쪽이든 다뤄 온 유형들입니다. 지금
           사건이 어디에 해당하는지부터 확인해 보세요.
         </PBody>
-        <PBody>
-          <strong className="font-semibold">상가·주택 명도.</strong> 나가지 않는 임차인은 절차로
-          내보내야 오히려 빠릅니다. 점유이전금지가처분을 먼저 하고, 명도소송과 집행으로 마무리합니다.
-        </PBody>
+        <div id="eviction" className="scroll-mt-24">
+          <PBody className="mb-2">
+            <strong className="font-semibold">상가·주택 명도.</strong> 나가지 않는 임차인은 절차로
+            내보내야 오히려 빠릅니다. 점유이전금지가처분을 먼저 하고, 명도소송과 집행으로 마무리합니다.
+          </PBody>
+          <nav aria-label="명도소송 유형별 안내" className="flex flex-wrap gap-3 mb-5">
+            <Link href="/guides/real-estate/housing-eviction" className="inline-flex items-center min-h-[44px] border border-gray-300 bg-white px-4 text-sm font-medium text-brand-dark hover:border-brand-gold">
+              주택 명도소송 안내
+            </Link>
+            <Link href="/guides/real-estate/commercial-eviction" className="inline-flex items-center min-h-[44px] border border-gray-300 bg-white px-4 text-sm font-medium text-brand-dark hover:border-brand-gold">
+              상가 명도소송 안내
+            </Link>
+          </nav>
+        </div>
         <PBody>
           <strong className="font-semibold">임대차보증금.</strong> 반환 청구 소송을 다룹니다. 이사가
           급한 경우 필요한 임차권등기명령은 정형화된 절차라 직접 신청하시는 경우도 많으며, 필요한
