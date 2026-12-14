@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Phone } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 import { CallLink } from './CallLink';
@@ -12,7 +13,7 @@ import { CallLink } from './CallLink';
  * 버튼이 있으므로 렌더하지 않는다.
  * z-40: 모바일 메뉴 오버레이는 z-50 네비 스택 안에 있어 메뉴가 열리면 바를 덮는다.
  */
-export const MobileActionBar: React.FC = () => {
+function ActionBar({ children }: { children: React.ReactNode }) {
   return (
     <div className="md:hidden fixed bottom-0 inset-x-0 z-40 flex bg-white shadow-[0_-4px_16px_rgba(20,25,35,0.08)] pb-[env(safe-area-inset-bottom)]">
       <CallLink
@@ -22,13 +23,57 @@ export const MobileActionBar: React.FC = () => {
         <Phone size={16} />
         031-658-6100
       </CallLink>
+      {children}
+    </div>
+  );
+}
+
+const actionClass =
+  'flex-1 flex items-center justify-center h-[54px] text-[14.5px] font-semibold tracking-[0.02em]';
+
+function trackBookingClick() {
+  trackEvent('booking_click', { location: 'action_bar' });
+}
+
+export function MobileActionBar() {
+  // 신청 화면은 입력·전송·접수 상태를 아는 Consultation에서 하단 바를 렌더링한다.
+  if (usePathname() === '/consultation') return null;
+  return (
+    <ActionBar>
       <Link
         href="/consultation"
-        onClick={() => trackEvent('booking_click', { location: 'action_bar' })}
-        className="flex-1 flex items-center justify-center h-[54px] bg-brand-gold text-white text-[14.5px] font-semibold tracking-[0.02em]"
+        onClick={trackBookingClick}
+        className={`${actionClass} bg-brand-gold text-white`}
       >
         상담 예약
       </Link>
-    </div>
+    </ActionBar>
   );
-};
+}
+
+type ConsultationActionProps =
+  | { sent: true }
+  | { sent: false; submitting: boolean; onWrite: () => void };
+
+export function ConsultationActionBar(props: ConsultationActionProps) {
+  return (
+    <ActionBar>
+      {props.sent === true ? (
+        <span className={`${actionClass} bg-gray-100 text-gray-700`}>접수 완료</span>
+      ) : (
+        <button
+          type="button"
+          aria-controls="consult-phone"
+          disabled={props.submitting}
+          className={`${actionClass} bg-brand-gold text-brand-dark`}
+          onClick={() => {
+            props.onWrite();
+            trackBookingClick();
+          }}
+        >
+          {props.submitting ? '전송 중…' : '신청서 작성'}
+        </button>
+      )}
+    </ActionBar>
+  );
+}

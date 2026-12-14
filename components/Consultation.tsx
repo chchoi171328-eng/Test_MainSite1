@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Send, Loader2, AlertTriangle } from 'lucide-react';
 import { trackEvent, trackNaverConversion } from '../lib/analytics';
+import { ConsultationActionBar } from './MobileActionBar';
 
 // 간소화 방침 (2026-08): "전화할 번호 + 무슨 일인지"만 받는다.
 // 이름(선택)·전화번호(필수)·상담 내용(필수) 3개 필드 — 분야·방식·시간·이메일 제거.
@@ -19,10 +20,19 @@ export const Consultation: React.FC = () => {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
   const submitLocked = useRef(false);
+  const phoneRef = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'sent' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [hasStarted, setHasStarted] = useState(false);
+
+  const focusPhone = () => {
+    const phone = phoneRef.current;
+    if (!phone || phone.disabled) return;
+    // 모바일 키보드가 열리도록 터치 이벤트 안에서 바로 포커스한다.
+    phone.scrollIntoView({ behavior: 'instant', block: 'start' });
+    phone.focus({ preventScroll: true });
+  };
 
   // 상담 양식 시작 이벤트 — 첫 입력 시 1회만 (지침 12단계)
   const handleFormStart = () => {
@@ -148,6 +158,7 @@ export const Consultation: React.FC = () => {
             </Link>
           </div>
         </div>
+        <ConsultationActionBar sent />
       </section>
     );
   }
@@ -206,6 +217,7 @@ export const Consultation: React.FC = () => {
                 <label htmlFor="consult-phone" className="block text-sm font-medium text-gray-600 mb-2">전화번호 <span className="text-red-500">*</span></label>
                 <input
                   id="consult-phone"
+                  ref={phoneRef}
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -214,7 +226,7 @@ export const Consultation: React.FC = () => {
                   maxLength={13}
                   title="010-0000-0000 형식으로 입력해주세요."
                   disabled={isSubmitting}
-                  className={inputClass}
+                  className={`${inputClass} scroll-mt-28`}
                   placeholder="숫자만 입력 (예: 01012345678)"
                 />
                 <p className="mt-2 text-xs text-gray-400 break-keep">상담 연락 외의 용도로 쓰지 않습니다.</p>
@@ -301,6 +313,7 @@ export const Consultation: React.FC = () => {
           </form>
         </div>
       </div>
+      <ConsultationActionBar sent={false} submitting={isSubmitting} onWrite={focusPhone} />
     </section>
   );
 };
