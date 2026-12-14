@@ -12,7 +12,7 @@ html:has(#situations:target, #eviction:target) {
   scroll-behavior: auto;
 }
 
-html:has(#consultation-info[open]) {
+html:has(#consultation-info[open], dialog.fee-dialog[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }

@@ -39,15 +39,15 @@ export function MobileActionBar() {
   // 신청 화면은 입력·전송·접수 상태를 아는 Consultation에서 하단 바를 렌더링한다.
   const pathname = usePathname();
   if (pathname === '/consultation') return null;
-  const isHome = pathname === '/';
+  const useApplyLabel = pathname === '/' || pathname === '/fees';
   return (
     <ActionBar>
       <Link
         href="/consultation"
         onClick={trackBookingClick}
-        className={`${actionClass} ${isHome ? 'bg-[#d2b18b] text-[#182331]' : 'bg-brand-gold text-white'}`}
+        className={`${actionClass} ${useApplyLabel ? 'bg-[#d2b18b] text-[#182331]' : 'bg-brand-gold text-white'}`}
       >
-        {isHome ? '상담 신청' : '상담 예약'}
+        {useApplyLabel ? '상담 신청' : '상담 예약'}
       </Link>
     </ActionBar>
   );
