@@ -15,6 +15,7 @@ export const ORG = {
     country: 'KR',
   },
   telephone: '031-658-6100',
+  phoneConsultationNotice: '방문이 어려우시면 전화상담 가능 여부와 일정을 먼저 문의해 주세요. 전화상담은 상담료를 미리 입금하신 경우에만 진행합니다.',
   telephoneIntl: '+82-31-658-6100',
   email: 'sllaw@sllaw.co.kr',
   founder: '최철호',

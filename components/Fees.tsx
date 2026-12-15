@@ -69,6 +69,8 @@ export function Fees() {
           </p>
         </div>
         <div className="hidden items-center gap-4 md:flex">
+          <h3>전화상담</h3>
+          <p>{ORG.phoneConsultationNotice}</p>
           <FeeBookingLink />
           <CallLink location="fees" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold tracking-normal hover:underline">
             <Phone size={17} aria-hidden="true" />{ORG.telephone}

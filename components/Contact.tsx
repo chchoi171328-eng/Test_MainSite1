@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { TrackedLink } from './TrackedLink';
 import { CallLink } from './CallLink';
+import { ORG } from '../lib/organization';
 
 export const Contact: React.FC = () => {
   // 홈·오시는 길 양쪽에서 쓰인다. 전용 페이지에서는 PageHeader가 h1을 담당하므로
@@ -39,7 +40,10 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold mb-1">Phone</h3>
-                  <CallLink location="contact" className="text-gray-400 font-light group-hover:text-white transition-colors">031-658-6100</CallLink>
+                  <CallLink location="contact" className="text-gray-400 font-light group-hover:text-white transition-colors">{ORG.telephone}</CallLink>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-300 break-keep">
+                    {ORG.phoneConsultationNotice}
+                  </p>
                 </div>
               </div>
 

@@ -77,18 +77,32 @@ export default function ServiceAreaPage({ params }: Props) {
             {area.name} 지역 법률 상담 안내
           </h1>
 
-          {/* 지침 6단계 지정 문구 — 지점이 있는 것처럼 표현하지 않는다 */}
-          <p className="text-lg text-gray-600 leading-relaxed break-keep mb-6">
-            법무법인 명은 평택 사무실에서 수원·안성·오산·아산 지역의
-            부동산, 건설, 민사 및 형사 사건을 상담합니다.
-          </p>
+          {area.slug === 'anseong' ? (
+            <>
+              <p className="text-lg text-gray-600 leading-relaxed break-keep mb-6">
+                안성시는 수원지방법원 평택지원 관할 구역입니다. 민사 소액사건 등은 안성시법원에서
+                처리하며, 사건의 종류와 당사자의 주소 등에 따라 관할 법원이 달라질 수 있습니다.
+              </p>
+              <p className="text-gray-600 leading-relaxed break-keep mb-6">
+                법무법인 명은 평택지원 앞 평택 사무실에서 안성 지역의 부동산, 건설, 민사 및 형사 사건을
+                상담합니다. 방문 상담은 사전 예약제로 진행합니다.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-lg text-gray-600 leading-relaxed break-keep mb-6">
+                법무법인 명은 평택 사무실에서 수원·안성·오산·아산 지역의
+                부동산, 건설, 민사 및 형사 사건을 상담합니다.
+              </p>
+              <p className="text-gray-600 leading-relaxed break-keep mb-6">
+                {area.name} 지역에 별도 사무소를 두고 있지 않습니다. 방문 상담은 평택 사무실에서
+                사전 예약제로 진행합니다.
+              </p>
+            </>
+          )}
           <p className="text-gray-600 leading-relaxed break-keep mb-12">
-            {area.name} 지역에 별도 사무소를 두고 있지 않습니다. 상담은 평택 사무실 방문
-            또는 전화로 진행됩니다.
+            {ORG.phoneConsultationNotice}
           </p>
-
-          {/* TODO: {area.name} 지역 고유 콘텐츠(관할 법원 안내, 지역 특성 등)는
-              사용자 제공 데이터로 추가 예정 (지침 14단계). 추가 후 noindex 해제. */}
 
           {/* 평택 사무실 안내 */}
           <div className="bg-brand-light p-8 rounded-sm mb-12">
