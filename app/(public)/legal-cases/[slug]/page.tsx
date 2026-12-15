@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CaseDetail } from '../../../../components/CaseDetail';
 import { getAllPrecedents, getPrecedent } from '../../../../lib/resources';
-import { getAllGuides } from '../../../../lib/content';
+import { getIndexableGuides } from '../../../../lib/content';
 import { formatCourtLine } from '../../../../lib/precedent-format';
 import { JsonLd } from '../../../../components/JsonLd';
 import { buildBreadcrumbJsonLd } from '../../../../lib/seo';
@@ -36,7 +36,7 @@ export default function LegalCaseDetailPage({ params }: { params: { slug: string
   if (!item) notFound();
 
   // 관련 가이드 — 발행된 것만 렌더 (깨진 링크 금지)
-  const published = getAllGuides().filter((g) => !g.draft);
+  const published = getIndexableGuides();
   const relatedGuides = item.related
     .map((slug) => published.find((g) => g.slug === slug))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));

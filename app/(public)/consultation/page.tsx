@@ -3,10 +3,13 @@ import { PageHeader } from '../../../components/PageHeader';
 import { Consultation } from '../../../components/Consultation';
 
 export const metadata: Metadata = {
-  title: '온라인 상담 신청',
+  title: '평택 변호사 상담 신청 | 방문·전화 상담 예약',
   description:
-    '법무법인 명 온라인 상담 신청. 사소한 질문이라도 괜찮습니다. 상담 후 의뢰하지 않으셔도 됩니다. 대표변호사 법률상담은 60분 기준 150,000원(VAT 포함), 30분 이내에 끝나면 100,000원만 받습니다.',
-  alternates: { canonical: '/consultation' },
+    '법무법인 명에 연락처와 사건 개요를 남겨 상담을 신청하세요. 대표변호사 상담료는 60분 기준 15만 원, 30분 이내에 끝나면 10만 원입니다(부가세 포함).',
+  alternates: {
+    canonical: '/consultation',
+    languages: { ko: 'https://www.sllaw.co.kr/consultation', en: 'https://www.lsfp.co.kr/contact' },
+  },
 };
 
 export default function ConsultationPage() {

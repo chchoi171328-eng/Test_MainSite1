@@ -51,6 +51,13 @@ export const SuccessDetail: React.FC<{ caseItem: CaseItem }> = ({ caseItem }) =>
         보호를 위해 일부 정보는 변경하거나 생략했습니다.
       </div>
 
+      <nav aria-label="관련 업무와 상담" className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-brand-dark underline underline-offset-4">
+        {caseItem.field !== 'etc' && (
+          <Link href={'/practice/' + caseItem.field}>{caseItem.fieldLabel} 업무 안내</Link>
+        )}
+        <Link href="/fees">사건별 수임료</Link>
+        <Link href="/consultation">상담 신청</Link>
+      </nav>
       <div className="mt-10 pt-6 border-t border-[#e7e3db]">
         <Link
           href="/cases"

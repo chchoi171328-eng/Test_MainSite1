@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { buildBreadcrumbJsonLd } from '../../../../../lib/seo';
 import { JsonLd } from '../../../../../components/JsonLd';
 import { GuideBody } from '../../../../../components/guide/GuideBody';
 import {
@@ -12,6 +13,7 @@ import {
 } from '../../../../../components/guide/GuideComponents';
 import {
   getAllGuides,
+  canIndexGuide,
   getGuide,
   getGuidesByField,
   extractToc,
@@ -48,7 +50,7 @@ export async function generateMetadata({
     alternates: { canonical: `/guides/${guide.field}/${guide.slug}` },
     // 검수 게이트: approved 전에는 sitemap 제외만으로는 내부 링크를 타고
     // 색인될 수 있으므로 noindex로 막는다 (검수 완료 → approved: true → 색인 허용)
-    ...(guide.approved ? {} : { robots: { index: false, follow: true } }),
+    ...(canIndexGuide(guide) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -63,9 +65,15 @@ export default function GuidePage({ params }: { params: { field: string; slug: s
 
   // 함께 보면 좋은 자료 — ① 세부 페이지(항상 첫 항목) ② 같은 분야 가이드 ③ 스마트 도구
   const relatedGuides = getGuidesByField(guide.field).filter(
-    (g) => guide.related.includes(g.slug) && g.slug !== guide.slug
+    (g) => canIndexGuide(g) && guide.related.includes(g.slug) && g.slug !== guide.slug
   );
+  const isPlantGuide = guide.field === 'construction' && guide.tags.includes('plant');
   const relatedItems = [
+    ...(isPlantGuide ? [{
+      label: '플랜트·EPC 계약 분쟁 안내',
+      tag: '업무 분야',
+      href: '/practice/construction/plant',
+    }] : []),
     {
       label: `${FIELD_LABELS[guide.field]} — 업무 분야 안내`,
       tag: '업무 분야',
@@ -80,24 +88,35 @@ export default function GuidePage({ params }: { params: { field: string; slug: s
       .map((id) => SMART_TOOLS.find((t) => t.id === id))
       .filter((t): t is (typeof SMART_TOOLS)[number] => Boolean(t))
       .map((t) => ({ label: t.label, tag: '스마트 도구', href: t.href })),
+    { label: '변호사 상담료와 사건별 수임료', tag: '비용 안내', href: '/fees' },
   ];
 
   return (
     <>
-      {/* Article JSON-LD — dateModified만 사용, datePublished는 넣지 않는다 (지침 작업 8-3) */}
+      <JsonLd data={buildBreadcrumbJsonLd([
+        { name: '홈', path: '/' },
+        { name: '법률정보', path: '/legal-info' },
+        { name: FIELD_LABELS[guide.field], path: '/guides/' + guide.field },
+        { name: guide.listingTitle, path: '/guides/' + guide.field + '/' + guide.slug },
+      ])} />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: guide.title,
           description: guide.metaDescription,
-          author: { '@type': 'Person', name: `${guide.author} 변호사` },
+          author: {
+            '@type': 'Person',
+            ...(guide.author === '최철호' ? { url: SITE_URL + '/attorneys/choi-cheolho' } : {}),
+            name: `${guide.author} 변호사`,
+          },
           publisher: {
+            '@id': SITE_URL + '/#organization',
             '@type': 'Organization',
             name: '법무법인 명',
             url: SITE_URL,
           },
-          dateModified: guide.reviewedAt,
+          inLanguage: 'ko',
           ...(guide.thumbnail ? { image: `${SITE_URL}${guide.thumbnail}` } : {}),
           mainEntityOfPage: `${SITE_URL}/guides/${guide.field}/${guide.slug}`,
         }}

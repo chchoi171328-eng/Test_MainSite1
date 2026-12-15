@@ -3,10 +3,13 @@ import { PageHeader } from '../../../components/PageHeader';
 import { About } from '../../../components/About';
 
 export const metadata: Metadata = {
-  title: '법인 소개',
+  title: { absolute: '평택 법무법인 명 소개와 수임 원칙' },
   description:
-    '경기도 평택시 소재 법무법인 명(SOL & LUNA). 승산 없는 소송은 권하지 않는 선별 수임 원칙과 최철호 대표변호사를 소개합니다.',
-  alternates: { canonical: '/about' },
+    '평택 법무법인 명의 사건 검토와 수임 원칙, 최철호 대표변호사의 경력과 주요 업무 분야를 소개합니다.',
+  alternates: {
+    canonical: '/about',
+    languages: { ko: 'https://www.sllaw.co.kr/about', en: 'https://www.lsfp.co.kr/about' },
+  },
 };
 
 export default function AboutPage() {

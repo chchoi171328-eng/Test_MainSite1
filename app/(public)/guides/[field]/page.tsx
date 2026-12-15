@@ -7,6 +7,7 @@ import {
   FIELDS,
   FIELD_LABELS,
   getGuidesByField,
+  canIndexGuide,
   formatReviewedAt,
   isFieldKey,
 } from '../../../../lib/content';
@@ -22,9 +23,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   if (!isFieldKey(params.field)) return {};
   const label = FIELD_LABELS[params.field];
+  const hasApprovedGuide = getGuidesByField(params.field).some(canIndexGuide);
   return {
     title: `${label} 법률정보`,
     description: `법무법인 명이 정리한 ${label} 분야 법률 가이드입니다.`,
+    ...(!hasApprovedGuide ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: `/guides/${params.field}` },
   };
 }
@@ -83,7 +86,7 @@ export default function GuideFieldPage({ params }: { params: { field: string } }
                         />
                       </span>
                     )}
-                    <span className="block min-w-0">
+                    <span data-nosnippet={!g.approved ? '' : undefined} className="block min-w-0">
                       <h2 className="text-lg font-bold text-brand-dark group-hover:text-brand-gold transition-colors break-keep">
                         {g.listingTitle}
                       </h2>

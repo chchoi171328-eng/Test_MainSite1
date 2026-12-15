@@ -39,14 +39,27 @@ interface SuccessCasesProps {
   showFilter?: boolean;
 }
 
-export const SuccessCases: React.FC<SuccessCasesProps> = ({ cases, limit, hideHeading, showFilter }) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  // ?field=분야키 정본. 구 링크(?category=형사, ?category=부동산·건설 등)도
-  // normalizeCaseField로 받아 깨지지 않게 한다 — 미지의 값은 필터 없음으로 처리.
-  const rawParam = showFilter ? searchParams.get('field') ?? searchParams.get('category') : null;
-  const activeField = normalizeCaseField(rawParam);
+// Render the complete list in the static HTML. Only the filtered view
+// needs search parameters after hydration.
+export function SuccessCases(props: SuccessCasesProps) {
+  if (!props.showFilter) return <CaseList {...props} />;
+  return (
+    <React.Suspense fallback={<CaseList {...props} />}>
+      <FilteredCases {...props} />
+    </React.Suspense>
+  );
+}
 
+function FilteredCases(props: SuccessCasesProps) {
+  const params = useSearchParams();
+  const activeField = normalizeCaseField(params.get('field') ?? params.get('category'));
+  return <CaseList {...props} activeField={activeField} />;
+}
+
+function CaseList({
+  cases, limit, hideHeading, showFilter, activeField,
+}: SuccessCasesProps & { activeField?: CaseField | null }) {
+  const router = useRouter();
   // 8분야 키 순서(가이드와 동일) + 기타 — 사례가 없는 분야는 칩 자체를 렌더하지 않는다
   const present = new Set(cases.map((c) => c.field));
   const fields = CASE_FIELDS.filter((f) => present.has(f));
@@ -129,4 +142,4 @@ export const SuccessCases: React.FC<SuccessCasesProps> = ({ cases, limit, hideHe
       </div>
     </section>
   );
-};
+}

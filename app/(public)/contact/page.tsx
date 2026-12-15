@@ -3,9 +3,9 @@ import { PageHeader } from '../../../components/PageHeader';
 import { Contact } from '../../../components/Contact';
 
 export const metadata: Metadata = {
-  title: '오시는 길',
+  title: { absolute: '법무법인 명 연락처와 오시는 길' },
   description:
-    '법무법인 명 오시는 길. 경기도 평택시 평남로 1029-1, SJ프라자 5층. 전화 031-658-6100. 평일 09:00-18:00, 주말·공휴일 예약제.',
+    '평택시 평남로 1029-1 SJ프라자 5층. 전화 031-658-6100, 이메일 sllaw@sllaw.co.kr. 사무실 위치와 운영시간을 확인하세요.',
   alternates: { canonical: '/contact' },
 };
 

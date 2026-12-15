@@ -7,15 +7,18 @@ import { TrackedLink } from '../../../../components/TrackedLink';
 import { CallLink } from '../../../../components/CallLink';
 import { buildAttorneyJsonLd, SITE_URL } from '../../../../lib/organization';
 import { getAllCases } from '../../../../lib/cases';
-import { getAllGuides, FIELD_LABELS } from '../../../../lib/content';
+import { getIndexableGuides, FIELD_LABELS } from '../../../../lib/content';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: '최철호 대표변호사',
+  title: '최철호 대표변호사 | 평택 사무실 · 주요 경력과 업무 분야',
   description:
     '법무법인 명 최철호 대표변호사. GS건설·롯데건설 사내변호사 출신으로 평택에서 형사, 민사, 가사(이혼·상속), 부동산·건설 사건을 수행합니다.',
-  alternates: { canonical: '/attorneys/choi-cheolho' },
+  alternates: {
+    canonical: '/attorneys/choi-cheolho',
+    languages: { ko: 'https://www.sllaw.co.kr/attorneys/choi-cheolho', en: 'https://www.lsfp.co.kr/attorneys/chulho-choi' },
+  },
 };
 
 const EDUCATION = ['중앙대학교 컴퓨터공학과', '성균관대학교 법학전문대학원'];
@@ -30,11 +33,14 @@ const CAREER = [
 ];
 
 const PRACTICE_FOCUS = [
-  { title: '형사 변호', href: '/practice' },
-  { title: '민사 소송', href: '/practice' },
-  { title: '가사(이혼·상속)', href: '/practice' },
-  { title: '부동산·건설', href: '/practice' },
-  { title: '기업 법무', href: '/practice' },
+  { title: '형사 변호', href: '/practice/criminal' },
+  { title: '민사 소송', href: '/practice/civil' },
+  { title: '이혼', href: '/practice/divorce' },
+  { title: '상속', href: '/practice/inheritance' },
+  { title: '부동산', href: '/practice/real-estate' },
+  { title: '건설·공사대금', href: '/practice/construction' },
+  { title: '플랜트·EPC', href: '/practice/construction/plant' },
+  { title: '기업 법무', href: '/practice/corporate' },
 ];
 
 const PRINCIPLES = [
@@ -46,8 +52,7 @@ const PRINCIPLES = [
 
 export default async function AttorneyProfilePage() {
   const relatedCases = getAllCases().slice(0, 3);
-  const relatedGuides = getAllGuides()
-    .filter((g) => !g.draft)
+  const relatedGuides = getIndexableGuides()
     .slice(0, 3);
 
   const profilePageJsonLd = {

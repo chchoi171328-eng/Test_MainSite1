@@ -12,9 +12,9 @@ import {
 } from '../../../lib/content';
 
 export const metadata: Metadata = {
-  title: '법률정보',
+  title: '분야별 법률 가이드 | 공사대금·임대차·민사 절차',
   description:
-    '법무법인 명이 분야별로 정리한 법률 가이드입니다. 절차와 기준, 기한을 주제별로 확인하실 수 있습니다.',
+    '공사대금 소멸시효, 보증금 반환, 명도소송, 대여금 청구와 상속 문제 등 상황별로 확인할 기한과 절차를 정리했습니다.',
   alternates: { canonical: '/legal-info' },
 };
 
@@ -95,7 +95,7 @@ export default function LegalInfoPage() {
                               />
                             </span>
                           )}
-                          <span className="block min-w-0">
+                          <span data-nosnippet={!g.approved ? '' : undefined} className="block min-w-0">
                             <span className="text-[15px] font-medium text-brand-dark group-hover:text-brand-gold transition-colors break-keep">
                               {g.listingTitle}
                             </span>

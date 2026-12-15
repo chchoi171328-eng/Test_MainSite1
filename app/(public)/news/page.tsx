@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: '소식',
   description: '한 주의 법령 제·개정과 주요 판결을 정리해 올립니다.',
   alternates: { canonical: '/news' },
+  ...(!getAllNewsIssues().some((issue) => !issue.draft)
+    ? { robots: { index: false, follow: true } }
+    : {}),
 };
 
 /**

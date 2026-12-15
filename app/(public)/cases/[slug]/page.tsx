@@ -14,12 +14,25 @@ export function generateStaticParams() {
   return getAllCases().map((c) => ({ slug: c.slug }));
 }
 
+// Disambiguate older cases with identical labels using their published facts.
+const topics: Record<string, string> = {
+  'dui-fine': '음주운전 재심',
+  'dui-fine-2': '약식명령 후 다시 기소된 음주운전',
+  'unlicensed-dui-suspended-sentence': '무면허·음주운전 재범 (2018년 판결)',
+  'unlicensed-dui-suspended-sentence-2': '무면허·음주운전 재범 (2017년 판결)',
+  'occupational-breach-no-charge': '영업비밀 누설 및 업무상배임',
+  'indecent-assault-no-charge-2': '아동·청소년성보호법상 강제추행 사례 1',
+  'indecent-assault-no-charge-3': '아동·청소년성보호법상 강제추행 사례 2',
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const caseItem = getCase(params.slug);
   if (!caseItem) return { title: '성공사례' };
+  const topic = topics[params.slug] || caseItem.listTitle;
+  const outcome = caseItem.result && !topic.endsWith(caseItem.result) ? ' · ' + caseItem.result : '';
   return {
-    title: `${caseItem.title} | 성공사례`,
-    description: `${caseItem.fieldLabel} 사건 ${caseItem.result} — 법무법인 명의 성공사례입니다.`,
+    title: topic + outcome + ' | 수행사례',
+    description: caseItem.summary || [topic + outcome, '법무법인 명의 ' + caseItem.fieldLabel + ' 사건 수행 기록입니다. 개별 사건의 결과는 구체적인 사실관계에 따라 달라집니다.'].join('. '),
     alternates: { canonical: `/cases/${params.slug}` },
   };
 }

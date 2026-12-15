@@ -3,9 +3,9 @@ import { PageHeader } from '../../../components/PageHeader';
 import { PracticeAreas } from '../../../components/PracticeAreas';
 
 export const metadata: Metadata = {
-  title: '업무 분야',
+  title: '평택 변호사 업무 분야 | 민사·형사·가사·기업 법무',
   description:
-    '법무법인 명의 업무 분야. 형사 변호, 민사 소송, 가사(이혼·상속)를 주력으로 부동산·건설, 기업 법무 사건을 다룹니다.',
+    '형사사건, 민사소송, 이혼과 상속, 부동산 분쟁, 건설·플랜트, 기업 법무 등 분야별로 상담이 필요한 상황과 대응 절차를 살펴보세요.',
   alternates: { canonical: '/practice' },
 };
 

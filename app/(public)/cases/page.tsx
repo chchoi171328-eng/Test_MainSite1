@@ -1,12 +1,12 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../components/PageHeader';
 import { SuccessCases, CaseCard } from '../../../components/SuccessCases';
 import { getAllCases, getCaseExcerpt } from '../../../lib/cases';
 
 export const metadata: Metadata = {
-  title: '성공사례',
-  description: '법무법인 명이 수행한 형사·민사·가사 사건의 성공사례를 판결문과 함께 소개합니다.',
+  title: '민사·형사·부동산·건설 소송 성공사례',
+  description:
+    '법무법인 명이 수행한 사건을 분야별로 살펴보세요. 사건의 쟁점과 결과, 공개 가능한 판결문을 확인할 수 있습니다.',
   alternates: { canonical: '/cases' },
 };
 
@@ -31,9 +31,7 @@ export default function CasesPage() {
         imageSrc="/assets/brand/case-records.webp"
         imageAlt="끈으로 묶인 사건 서류 묶음"
       />
-      <Suspense>
-        <SuccessCases cases={cards} hideHeading showFilter />
-      </Suspense>
+      <SuccessCases cases={cards} hideHeading showFilter />
     </>
   );
 }

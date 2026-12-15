@@ -8,10 +8,13 @@ import { ORG, SITE_URL } from '../../../../lib/organization';
 import { FIELDS, FIELD_LABELS } from '../../../../lib/content';
 
 export const metadata: Metadata = {
-  title: { absolute: '평택 변호사 사무실 | 법무법인 명 오시는 길·상담 안내' },
+  title: { absolute: '평택 변호사 사무실 | 법무법인 명 상담료·예약·오시는 길' },
   description:
-    '법무법인 명 평택 사무실 안내. 경기도 평택시 평남로 1029-1, SJ프라자 5층. 평일 09:00-18:00, 주말·공휴일 예약제. 전화 031-658-6100.',
-  alternates: { canonical: '/locations/pyeongtaek' },
+    '평택시 평남로 1029-1 SJ프라자 5층에서 최철호 대표변호사와 상담하실 수 있습니다. 방문 예약 031-658-6100. 상담료와 사건별 수임료, 지도와 주차 안내를 확인하세요.',
+  alternates: {
+    canonical: '/locations/pyeongtaek',
+    languages: { ko: 'https://www.sllaw.co.kr/locations/pyeongtaek', en: 'https://www.lsfp.co.kr/location' },
+  },
 };
 
 const SERVICE_AREAS = [
@@ -47,10 +50,16 @@ export default function PyeongtaekPage() {
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-brand-dark mb-4 break-keep">
             법무법인 명 평택 사무실
           </h1>
-          <p className="text-gray-600 leading-relaxed break-keep mb-12 max-w-2xl">
-            법무법인 명은 경기도 평택시에 있습니다. 평택을 중심으로 수원·안성·오산·아산 지역의
-            사건을 평택 사무실에서 상담합니다.
+          <p className="text-gray-600 leading-relaxed break-keep mb-4 max-w-2xl">
+            최철호 대표변호사와의 방문 상담은 예약제로 운영합니다. 평택 사무실에 방문하기 어려우시면 전화 상담을 신청하실 수 있습니다.
           </p>
+          <nav aria-label="방문 전 확인" className="flex flex-wrap gap-x-6 gap-y-3 mb-10 text-sm font-bold text-brand-dark underline underline-offset-4">
+            <Link href="/fees">상담료와 사건별 수임료</Link>
+            <Link href="/consultation">상담 신청</Link>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=경기도+평택시+평남로+1029-1" target="_blank" rel="noopener noreferrer">
+              구글 지도에서 보기
+            </a>
+          </nav>
 
           <div className="grid lg:grid-cols-2 gap-12 mb-16">
             {/* Info */}

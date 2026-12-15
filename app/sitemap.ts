@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllCases } from '../lib/cases';
 import { getAllForms, getAllPrecedents } from '../lib/resources';
-import { FIELDS, getAllGuides, getAllNewsIssues } from '../lib/content';
+import { FIELDS, getIndexableGuides, getAllNewsIssues } from '../lib/content';
 import { SITE_URL } from '../lib/site';
 
 // 콘텐츠 갱신을 반영하도록 sitemap도 주기 재생성
@@ -19,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/locations/pyeongtaek`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/cases`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/legal-info`, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/news`, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${SITE_URL}/legal-cases`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/legal-forms`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/tools`, changeFrequency: 'monthly', priority: 0.5 },
@@ -48,8 +47,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 가이드 — 검수 게이트: frontmatter approved: true인 것만 sitemap에 포함한다.
   // (미승인 가이드는 페이지 접근은 가능하되 noindex — 검수 완료 시 approved를 단다)
-  const guides = getAllGuides().filter((g) => !g.draft && g.approved);
+  const guides = getIndexableGuides();
   const news = getAllNewsIssues().filter((n) => !n.draft);
+  if (news.length > 0) {
+    staticPages.push({ url: `${SITE_URL}/news`, changeFrequency: 'weekly', priority: 0.6 });
+  }
 
   const guidePages: MetadataRoute.Sitemap = [
     // 분야별 가이드 목록 — 해당 분야에 승인 가이드가 있을 때만
@@ -62,8 +64,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/guides/${g.field}/${g.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
-      // reviewedAt은 YYYY-MM — 해당 월 1일로 환산
-      ...(g.reviewedAt ? { lastModified: new Date(`${g.reviewedAt}-01`) } : {}),
     })),
     ...news.map((n) => ({
       url: `${SITE_URL}/news/${n.slug}`,

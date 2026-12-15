@@ -166,6 +166,16 @@ export function getAllGuides(): Guide[] {
   });
 }
 
+// Review dates do not grant indexing permission. Share the same gate
+// across metadata, sitemaps and automatically recommended content.
+export function canIndexGuide(guide: Pick<Guide, 'draft' | 'approved'>): boolean {
+  return !guide.draft && guide.approved === true;
+}
+
+export function getIndexableGuides(): Guide[] {
+  return getAllGuides().filter(canIndexGuide);
+}
+
 export function getGuidesByField(field: FieldKey): Guide[] {
   return getAllGuides().filter((g) => g.field === field);
 }
@@ -179,8 +189,8 @@ export function getGuide(field: string, slug: string): Guide | undefined {
  * 더미(draft)는 포함하지 않는다.
  */
 export function getGuidesForPractice(field: FieldKey, limit = 4): Guide[] {
-  return getAllGuides()
-    .filter((g) => g.field === field && !g.draft)
+  return getIndexableGuides()
+    .filter((g) => g.field === field)
     .sort((a, b) => {
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
       if (a.order !== b.order) return a.order - b.order;
@@ -237,8 +247,7 @@ export function getNewsIssue(slug: string): NewsIssue | undefined {
  */
 export function validateNewsGuideLinks(body: string): string {
   const published = new Set(
-    getAllGuides()
-      .filter((g) => !g.draft)
+    getIndexableGuides()
       .map((g) => `${g.field}/${g.slug}`),
   );
 

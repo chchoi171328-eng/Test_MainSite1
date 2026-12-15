@@ -7,11 +7,11 @@ import { SITE_URL, ALLOW_INDEXING } from '../lib/site';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: '평택 변호사 최철호 | 부동산·건설·민사소송 | 법무법인 명',
+    default: '평택 변호사 상담 | 법무법인 명 · 최철호 대표변호사',
     template: '%s | 법무법인 명',
   },
   description:
-    '평택 소재 법무법인 명. 최철호 대표변호사가 부동산 분쟁, 건설·공사대금, 대여금·채권, 민사소송, 형사 및 가사 사건을 상담합니다.',
+    '평택 법무법인 명의 최철호 대표변호사가 부동산·건설·민사·형사·이혼 사건을 상담합니다. 상황에 맞는 대응 방법과 사건별 수임료, 상담 예약 방법을 확인하세요.',
   icons: { icon: '/images/logo.png' },
   openGraph: {
     type: 'website',
@@ -23,9 +23,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '평택 변호사 최철호 | 부동산·건설·민사소송 | 법무법인 명',
-    description:
-      '평택 소재 법무법인 명. 최철호 대표변호사가 부동산 분쟁, 건설·공사대금, 대여금·채권, 민사소송, 형사 및 가사 사건을 상담합니다.',
     images: ['/assets/brand/hero-court-view.webp'],
   },
   // 프리뷰 배포·명시적 차단 시에만 noindex (lib/site.ts ALLOW_INDEXING)

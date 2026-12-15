@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Download } from 'lucide-react';
 import { getAllForms, getForm, hasFormBody } from '../../../../lib/resources';
-import { getAllGuides } from '../../../../lib/content';
+import { getIndexableGuides } from '../../../../lib/content';
 import { FIELD_LABELS } from '../../../../lib/fields';
 
 export function generateStaticParams() {
@@ -33,7 +33,7 @@ export default function LegalFormDetailPage({ params }: { params: { slug: string
   if (!form) notFound();
 
   // 관련 가이드 — 발행된 것만 렌더 (깨진 링크 금지)
-  const published = getAllGuides().filter((g) => !g.draft);
+  const published = getIndexableGuides();
   const relatedGuides = form.related
     .map((slug) => published.find((g) => g.slug === slug))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
