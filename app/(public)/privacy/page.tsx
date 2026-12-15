@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <>
       <PageHeader title="개인정보처리방침" />
       <article className="container mx-auto max-w-3xl px-6 py-12 md:px-12 md:py-16 text-base leading-7 text-gray-700 break-keep [overflow-wrap:anywhere]">
-        <p className="text-sm font-medium text-gray-600">시행일 2026년 12월 14일 · www.sllaw.co.kr</p>
+        <p className="text-sm font-medium text-gray-600">시행일 2026년 12월 15일 · www.sllaw.co.kr</p>
         <p className="mt-4">
           법무법인 명은 이 한글 홈페이지에서 상담을 신청할 때 보내 주시는 정보와 사이트를 이용할 때 자동으로 수집되는 정보를 아래와 같이 처리합니다.
           영문 홈페이지의 상담 방식과 보유 기간은 <a className={linkStyle} href="https://www.lsfp.co.kr/privacy" lang="en">English Privacy Policy</a>에서 확인할 수 있습니다.
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <section>
             <h2>3. 방문 분석과 광고 효과 측정</h2>
             <ul>
-              <li><strong>Google 애널리틱스와 Google Ads</strong>　페이지 방문, 상담 작성 시작과 접수 완료, 전화·이메일·예약·영문 사이트 링크 클릭 등을 측정합니다. 분석 속성이 Google Ads와 연결돼 있어 전환 실적을 광고 입찰에 사용할 수 있습니다. 이 연결의 개인 맞춤 광고 기능과 Google 태그의 사용자 제공 데이터 수집 기능을 껐습니다. 사이트에서 직접 설정한 Google 방문 이벤트는 세부 사건명 대신 상위 메뉴 단위로 기록하며 광고 클릭 식별자를 포함할 수 있습니다.</li>
+              <li><strong>Google 애널리틱스와 Google Ads</strong>　페이지 방문, 상담 작성 시작과 접수 완료, 전화·이메일·예약·영문 사이트 링크 클릭 등을 측정합니다. 분석 속성이 Google Ads와 연결돼 있어 전환 실적을 광고 입찰에 사용할 수 있습니다. 이 연결의 개인 맞춤 광고 기능과 Google 태그의 사용자 제공 데이터 수집 기능을 껐습니다. Google 애널리틱스에서 공개 페이지별 방문자 수, 실제 이용 시간과 상담 신청으로 이어진 경로를 분석합니다. 접수가 완료되면 신청 화면 직전에 본 사이트 내부 페이지의 경로를 기록하고, 확인할 수 없으면 신청 화면 경로를 기록합니다. 경로에서 법률 주제를 짐작할 수 있습니다. 사이트가 직접 보내는 분석 이벤트에는 임의의 검색어나 주소의 # 뒷부분을 넣지 않으며 광고 클릭 식별자가 포함될 수 있습니다.</li>
               <li><strong>네이버 주식회사</strong>　네이버 광고 전환 추적 도구가 유입 경로와 페이지 방문, 전화 버튼 클릭 및 상담 접수 완료를 측정합니다. 접수 시 같은 건이 두 번 집계되지 않도록 무작위로 만든 접수 식별자를 함께 보냅니다. 네이버는 전환 보고용 데이터를 2년간 보관한다고 안내합니다. <a className={linkStyle} href="https://ads.naver.com/help/faq/1215">네이버 전환 추적 안내</a></li>
             </ul>
             <p className="mt-3">상담 접수와 전화 클릭을 측정하는 이벤트에는 신청인의 성함, 전화번호, 상담 본문을 넣지 않습니다. Google 태그가 양식에서 연락처를 자동으로 찾아 광고와 대조하는 기능도 사용하지 않습니다. 개인 맞춤 광고를 꺼도 방문·클릭 정보와 쿠키 식별자 등은 별도 선택창 없이 처리될 수 있습니다. 전화 클릭은 실제 통화 성사나 통화 내용과 구분됩니다. 상담을 위한 수집·이용 동의의 범위에 맞춤형 광고는 포함되지 않습니다.</p>
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
               법무법인 명 경영지원팀 · 개인정보 보호 담당 부서<br />
               <a className={linkStyle} href="tel:0316586100">031-658-6100</a> · <a className={linkStyle} href="mailto:sllaw@sllaw.co.kr">sllaw@sllaw.co.kr</a>
             </address>
-            <p className="mt-5 text-sm text-gray-600">이 방침을 변경하면 변경 사항과 시행일을 이 페이지에 공개합니다. 이번 개정에서는 상담 항목, 방문 분석, 국외 처리 및 이용자 선택 방법을 구체화하고 Google 연락처 자동 수집과 개인 맞춤 광고를 끈 사실 및 유지하는 전환 측정 항목을 반영했습니다.</p>
+            <p className="mt-5 text-sm text-gray-600">이 방침을 변경하면 변경 사항과 시행일을 이 페이지에 공개합니다. 이번 개정에서는 개별 페이지의 이용 시간과 상담 신청 경로 측정 방식을 반영했습니다. 연락처 자동 수집과 개인 맞춤 광고는 계속 사용하지 않습니다.</p>
           </section>
         </div>
       </article>

@@ -1,3 +1,5 @@
+import { eventContext } from './analytics-page';
+
 /**
  * 전환 이벤트 추적 유틸 (지침 12단계)
  * GA_ID 미설정 또는 gtag 미로드 시 조용히 무시 — 오류를 발생시키지 않는다.
@@ -15,6 +17,7 @@ export function trackEvent(name: string, params?: Record<string, unknown>) {
         'not_found', 'guide_cta', 'practice_cta'];
       gtag('event', name, {
         send_to: measurementId,
+        ...eventContext(name === 'consult_submit'),
         ...(name === 'call_click' ? { event_category: 'contact' } : {}),
         ...(typeof location === 'string' && allowed.includes(location) ? { location } : {}),
       });
