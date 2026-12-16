@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <>
       <PageHeader title="개인정보처리방침" />
       <article className="container mx-auto max-w-3xl px-6 py-12 md:px-12 md:py-16 text-base leading-7 text-gray-700 break-keep [overflow-wrap:anywhere]">
-        <p className="text-sm font-medium text-gray-600">시행일 2026년 12월 15일 · www.sllaw.co.kr</p>
+        <p className="text-sm font-medium text-gray-600">시행일 2026년 12월 16일 · www.sllaw.co.kr</p>
         <p className="mt-4">
           법무법인 명은 이 한글 홈페이지에서 상담을 신청할 때 보내 주시는 정보와 사이트를 이용할 때 자동으로 수집되는 정보를 아래와 같이 처리합니다.
           영문 홈페이지의 상담 방식과 보유 기간은 <a className={linkStyle} href="https://www.lsfp.co.kr/privacy" lang="en">English Privacy Policy</a>에서 확인할 수 있습니다.
