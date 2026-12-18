@@ -69,6 +69,7 @@ const CAREER = [
   '(전) 법무법인 수호 변호사',
   '(전) GS건설 사내변호사',
   '(전) 롯데건설 사내변호사',
+  '수원대학교 교원징계위원회 위원 (2022년 선임)',
   '(전) 서울고등법원 실무수습',
   '(전) 서울북부지방법원 실무수습',
 ];
@@ -158,8 +159,8 @@ export default async function AttorneyProfilePage() {
                   </ul>
                 </div>
                 <div>
-                  <h2 className="font-bold text-brand-dark mb-3 border-b border-gray-200 pb-2">경력</h2>
-                  <ul className="space-y-1 text-sm text-gray-600">
+                  <h2 id="experience" className="scroll-mt-28 font-bold text-brand-dark mb-3 border-b border-gray-200 pb-2">경력</h2>
+                  <ul className="space-y-1 text-sm text-gray-600 break-keep">
                     {CAREER.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -169,7 +170,7 @@ export default async function AttorneyProfilePage() {
             </div>
           </div>
 
-          <section id="community" className="mb-12 scroll-mt-28 break-keep" aria-labelledby="community-heading">
+          <section id="community" className="mb-20 scroll-mt-28 break-keep" aria-labelledby="community-heading">
             <h2 id="community-heading" className="text-2xl font-serif font-bold text-brand-dark mb-6">평택·안성 지역 활동</h2>
             <dl className="divide-y divide-gray-200 border-y border-gray-200">
               {APPOINTMENTS.map(item => (
@@ -188,16 +189,6 @@ export default async function AttorneyProfilePage() {
               ))}
             </dl>
             <CredentialGallery />
-          </section>
-
-          <section className="mb-20 break-keep" aria-labelledby="other-service-heading">
-            <h2 id="other-service-heading" className="mb-4 text-lg font-bold text-brand-dark">그 밖의 공익·위원회 활동</h2>
-            <ul className="space-y-2 text-sm leading-relaxed text-gray-700">
-              <li>수원대학교 교원징계위원회 위원 (2022년 선임)</li>
-              <li>사단법인 소비자와함께 지역변호사위원회 경기지부 운영위원 (2017. 12. – 2019. 12.)</li>
-              <li>서울시 공익변호사단 마을변호사 (2016년 금천구 시흥3동 배정)</li>
-              <li>한국지적재산권변호사협회 국제위원회 위원 (2015·2016년)</li>
-            </ul>
           </section>
 
           {/* Practice Focus */}
