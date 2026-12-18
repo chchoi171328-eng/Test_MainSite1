@@ -87,6 +87,11 @@ export default function ServiceAreaPage({ params }: Props) {
                 법무법인 명은 평택지원 앞 평택 사무실에서 안성 지역의 부동산, 건설, 민사 및 형사 사건을
                 상담합니다. 방문 상담은 사전 예약제로 진행합니다.
               </p>
+              <p className="text-gray-600 leading-relaxed break-keep mb-6">
+                <Link href="/attorneys/choi-cheolho#community" className="underline underline-offset-4">최철호 변호사</Link>는
+                제8기 마을변호사로 안성시 공도읍과 안성1동을 담당합니다. 마을변호사 상담은 사무실 방문 예약과 별도로 운영됩니다.{' '}
+                <a href="https://www.moj.go.kr/bbs/moj/117/613175/artclView.do" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">법무부 지역별 배정 현황</a>
+              </p>
             </>
           ) : (
             <>

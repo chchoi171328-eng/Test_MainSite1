@@ -166,10 +166,11 @@ export default function PyeongtaekPage() {
             <div>
               <h2 className="text-xl font-serif font-bold text-brand-dark mb-2">최철호 대표변호사</h2>
               <p className="text-gray-600 text-sm leading-relaxed break-keep mb-3">
-                GS건설·롯데건설 사내변호사 출신. 상담부터 변론까지 같은 변호사가 담당합니다.
+                평택시국제교류재단 외국인 상담센터의 법률분야 자문위원으로 활동하고 있습니다.
+                2022년 3월부터 2025년 3월까지 평택경찰서 수사민원상담센터에서 법률상담을 맡았습니다.
               </p>
-              <Link href="/attorneys/choi-cheolho" className="text-brand-gold font-bold text-sm hover:text-brand-dark transition-colors">
-                프로필 보기 &rarr;
+              <Link href="/attorneys/choi-cheolho#community" className="text-brand-dark underline underline-offset-4 text-sm">
+                경력과 지역 활동 보기 &rarr;
               </Link>
             </div>
           </div>

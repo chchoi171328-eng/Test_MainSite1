@@ -5,6 +5,7 @@ import { ArrowRight, Phone, Scale, ExternalLink } from 'lucide-react';
 import { JsonLd } from '../../../../components/JsonLd';
 import { TrackedLink } from '../../../../components/TrackedLink';
 import { CallLink } from '../../../../components/CallLink';
+import CredentialGallery from '../../../../components/CredentialGallery';
 import { buildAttorneyJsonLd, SITE_URL } from '../../../../lib/organization';
 import { getAllCases } from '../../../../lib/cases';
 import { getIndexableGuides, FIELD_LABELS } from '../../../../lib/content';
@@ -14,7 +15,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: '최철호 대표변호사 | 평택 사무실 · 주요 경력과 업무 분야',
   description:
-    '법무법인 명 최철호 대표변호사. GS건설·롯데건설 사내변호사 출신으로 평택에서 형사, 민사, 가사(이혼·상속), 부동산·건설 사건을 수행합니다.',
+    '법무법인 명 최철호 대표변호사의 대한변호사협회 형사법·민사법 전문분야 등록, GS건설·롯데건설 사내변호사 경력과 평택·안성 지역 법률상담 활동을 소개합니다.',
   alternates: {
     canonical: '/attorneys/choi-cheolho',
     languages: { ko: 'https://www.sllaw.co.kr/attorneys/choi-cheolho', en: 'https://www.lsfp.co.kr/attorneys/chulho-choi' },
@@ -22,6 +23,40 @@ export const metadata: Metadata = {
 };
 
 const EDUCATION = ['중앙대학교 컴퓨터공학과', '성균관대학교 법학전문대학원'];
+
+const TRAINING = [
+  '서울지방변호사회 건설부동산법연수원 제3기 연수과정 (2016)',
+  '잉글랜드·웨일스 법정변호사협회 한국 변호사 교류 프로그램 (2015)',
+  '대한상사중재원 국내 건설클레임 전문가과정 (2014)',
+  '포덤대·성균관대 국제법 하계과정 (2010–2012)',
+];
+
+const APPOINTMENTS = [
+  {
+    office: '평택시국제교류재단 외국인 상담센터',
+    role: '전문상담(법률분야) 자문위원',
+    dates: '2024·2025년 위촉, 현 임기 2026. 5. 13. – 2029. 4. 12.',
+    href: 'https://www.pief.or.kr/kor/page.do?PAGE=sub02_03',
+    source: '상담센터 안내',
+  },
+  {
+    office: '마을변호사',
+    role: '제6·7·8기 위촉 · 제8기 안성시 공도읍·안성1동 담당',
+    dates: '제8기 임기 2026. 8. 1. – 2028. 7. 31.',
+    href: 'https://www.moj.go.kr/bbs/moj/117/613175/artclView.do',
+    source: '법무부 배정 현황',
+  },
+  {
+    office: '평택경찰서 수사민원상담센터',
+    role: '전 법률상담 변호사',
+    dates: '2022. 3. – 2025. 3.',
+  },
+  {
+    office: '경기도안성교육지원청',
+    role: '전 학교폭력대책심의위원회 위원',
+    dates: '2020. 3. – 2022. 2.',
+  },
+];
 
 const CAREER = [
   '(현) 법무법인 명 대표변호사',
@@ -71,7 +106,7 @@ export default async function AttorneyProfilePage() {
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-6 md:px-12">
           {/* Profile Header */}
-          <div className="grid md:grid-cols-12 gap-12 items-start mb-20">
+          <div className="grid md:grid-cols-12 gap-12 items-start mb-14">
             <div className="md:col-span-4">
               <div className="relative">
                 <Image
@@ -91,7 +126,8 @@ export default async function AttorneyProfilePage() {
 
             <div className="md:col-span-8">
               <h1 className="text-3xl md:text-5xl font-serif font-bold text-brand-dark mb-2 break-keep">최철호 대표변호사</h1>
-              <p className="text-gray-500 mb-8">법무법인 명(SOL &amp; LUNA) · 평택</p>
+              <p className="text-gray-500 mb-2">법무법인 명(SOL &amp; LUNA) · 평택</p>
+              <p className="text-sm text-gray-700 mb-8 break-keep">대한변호사협회 형사법·민사법 전문분야 등록 (2018)</p>
 
               <div className="space-y-4 text-gray-600 leading-relaxed break-keep mb-10">
                 <p>
@@ -100,8 +136,6 @@ export default async function AttorneyProfilePage() {
                 <p>
                   컴퓨터공학과 법학을 함께 공부했습니다. 복잡한 사건 구조를 분해해서 보는 훈련이 되어 있습니다.
                 </p>
-                {/* TODO: 대한변호사협회 형사·민사 전문등록 표기 — 인증 번호/명칭 확인 후 삽입 */}
-                {/* TODO: 평택경찰서 범죄피해자 상담 변호사 활동 표기 — 정확한 명칭 확인 후 삽입 */}
               </div>
 
               <div className="grid sm:grid-cols-2 gap-8">
@@ -111,6 +145,10 @@ export default async function AttorneyProfilePage() {
                     {EDUCATION.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
+                  </ul>
+                  <h2 className="font-bold text-brand-dark mt-6 mb-3 border-b border-gray-200 pb-2">주요 연수</h2>
+                  <ul className="space-y-2 text-sm text-gray-600 break-keep">
+                    {TRAINING.map(item => <li key={item}>{item}</li>)}
                   </ul>
                 </div>
                 <div>
@@ -124,6 +162,25 @@ export default async function AttorneyProfilePage() {
               </div>
             </div>
           </div>
+
+          <section id="community" className="mb-20 scroll-mt-28 break-keep" aria-labelledby="community-heading">
+            <h2 id="community-heading" className="text-2xl font-serif font-bold text-brand-dark mb-6">평택·안성 지역 활동</h2>
+            <dl className="divide-y divide-gray-200 border-y border-gray-200">
+              {APPOINTMENTS.map(item => (
+                <div key={item.office} className="grid gap-2 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] md:gap-8">
+                  <dt className="font-medium text-brand-dark">{item.office}</dt>
+                  <dd className="text-sm text-gray-700 leading-relaxed">
+                    {item.role}
+                    <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] text-gray-600">
+                      <span>{item.dates}</span>
+                      {item.href && <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-gray-300 underline-offset-4 hover:text-brand-dark">{item.source}<ExternalLink size={12} aria-hidden="true" /></a>}
+                    </div>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <CredentialGallery />
+          </section>
 
           {/* Practice Focus */}
           <div className="mb-20">

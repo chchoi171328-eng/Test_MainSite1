@@ -97,6 +97,11 @@ export function buildAttorneyJsonLd() {
       { '@type': 'CollegeOrUniversity', name: '성균관대학교 법학전문대학원' },
     ],
     knowsAbout: ['형사 변호', '민사 소송', '이혼·상속', '부동산·건설 분쟁', '기업 법무'],
+    hasCredential: ['형사법', '민사법'].map(field => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: field + ' 전문분야 등록',
+      recognizedBy: { '@type': 'Organization', name: '대한변호사협회' },
+    })),
     sameAs: [new URL('attorneys/chulho-choi', ORG.englishSiteUrl).href],
   };
 }

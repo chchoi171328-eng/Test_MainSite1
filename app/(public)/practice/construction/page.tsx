@@ -136,6 +136,10 @@ export default async function ConstructionPage() {
           다툼 — 그런 청구를 항목 단위로 가려내고 방어하는 소송들이었습니다. 설계업체를 대리한 설계비
           청구도 여러 건 수행했습니다.
         </PBody>
+        <PBody>
+          최철호 변호사는 대한상사중재원의 국내 건설클레임 전문가과정(2014년)과
+          서울지방변호사회 건설부동산법연수원 제3기 연수과정(2016년)을 수료했습니다.
+        </PBody>
         <PBody className="!font-medium !text-brand-dark">
           평택과 인근 산업단지에서 공장·플랜트 공사에 얽힌 분쟁이 있다면, 계약 구조부터 함께
           보겠습니다.

@@ -135,9 +135,7 @@ export const About: React.FC = () => {
               <div className="pt-4 border-t border-gray-200 space-y-3 text-xs md:text-sm text-gray-600 leading-relaxed break-keep">
                 <p>GS건설·롯데건설 사내변호사로 일했습니다. 기업이 법을 어떻게 활용하는지 안에서 보고 왔습니다.</p>
                 <p>컴퓨터공학과 법학을 함께 공부했습니다. 복잡한 사건 구조를 분해해서 보는 훈련이 되어 있습니다.</p>
-                {/* TODO: 대한변호사협회 형사·민사 전문등록 표기 — 인증 번호/명칭 확인 후 삽입 */}
-                {/* 전문등록 확인 후 표기 문구: "형사·민사 이중 전문 인증을 받은 법인입니다. 두 영역이 얽힌 사건도 한 곳에서 처리됩니다." */}
-                {/* TODO: 평택경찰서 범죄피해자 상담 변호사 활동 표기 — 정확한 명칭 확인 후 삽입 */}
+                <p>최철호 변호사는 2018년 대한변호사협회에 형사법과 민사법을 전문분야로 등록했습니다.</p>
                 <Link
                   href="/attorneys/choi-cheolho"
                   className="inline-block mt-2 text-brand-gold font-bold hover:text-brand-dark transition-colors"
