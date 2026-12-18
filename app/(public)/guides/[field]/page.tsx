@@ -86,7 +86,7 @@ export default function GuideFieldPage({ params }: { params: { field: string } }
                         />
                       </span>
                     )}
-                    <span data-nosnippet={!g.approved ? '' : undefined} className="block min-w-0">
+                    <span data-nosnippet={!canIndexGuide(g) ? '' : undefined} className="block min-w-0">
                       <h2 className="text-lg font-bold text-brand-dark group-hover:text-brand-gold transition-colors break-keep">
                         {g.listingTitle}
                       </h2>

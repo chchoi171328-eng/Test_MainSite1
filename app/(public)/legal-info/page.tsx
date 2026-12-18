@@ -6,6 +6,7 @@ import {
   FIELDS,
   FIELD_LABELS,
   getAllGuides,
+  canIndexGuide,
   getAllNewsIssues,
   formatReviewedAt,
   formatPublishedAt,
@@ -95,7 +96,7 @@ export default function LegalInfoPage() {
                               />
                             </span>
                           )}
-                          <span data-nosnippet={!g.approved ? '' : undefined} className="block min-w-0">
+                          <span data-nosnippet={!canIndexGuide(g) ? '' : undefined} className="block min-w-0">
                             <span className="text-[15px] font-medium text-brand-dark group-hover:text-brand-gold transition-colors break-keep">
                               {g.listingTitle}
                             </span>

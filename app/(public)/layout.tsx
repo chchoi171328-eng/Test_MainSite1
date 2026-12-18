@@ -1,5 +1,5 @@
 import sitemap from '../sitemap';
-import { FIELDS, getAllGuides } from '../../lib/content';
+import { FIELDS, getAllGuides, canIndexGuide } from '../../lib/content';
 import React from 'react';
 import { Navigation } from '../../components/Navigation';
 import { Footer } from '../../components/Footer';
@@ -17,7 +17,7 @@ export default async function PublicLayout({ children }: { children: React.React
     '/news',
     ...['anseong', 'asan', 'suwon', 'osan'].map((city) => '/service-areas/' + city),
     ...FIELDS.map((field) => '/guides/' + field),
-    ...getAllGuides().filter((guide) => !guide.draft && !guide.approved)
+    ...getAllGuides().filter((guide) => !guide.draft && !canIndexGuide(guide))
       .map((guide) => '/guides/' + guide.field + '/' + guide.slug),
   ]));
 

@@ -41,12 +41,10 @@ export interface Guide {
   tags: string[];
   /** 세부 페이지 §9에서 우선 노출 */
   featured: boolean;
-  /**
-   * 변호사 검수 게이트 (frontmatter approved, 기본 false).
-   * true인 가이드만 sitemap에 포함되고 색인이 허용된다 — false면 페이지는
-   * 접근 가능하되 noindex. 검수 완료 시점에 frontmatter에 approved: true를 단다.
-   */
+  /** 변호사 검수 기록. 검색 공개만 결정한 경우에는 이 값을 변경하지 않는다. */
   approved: boolean;
+  /** 원고별 검색 공개 허용. 미지정 시 기존 변호사 검수 기준을 유지한다. */
+  searchApproved: boolean;
   /** 언더스코어 폴더 = 배포 제외 더미 */
   draft: boolean;
   body: string;
@@ -153,6 +151,7 @@ export function getAllGuides(): Guide[] {
         tags: (fm.tags as string[]) || [],
         featured: fm.featured === true,
         approved: fm.approved === true,
+        searchApproved: fm.approved === undefined && fm.searchApproved === true,
         draft,
         body: parsed.content,
       });
@@ -168,8 +167,8 @@ export function getAllGuides(): Guide[] {
 
 // Review dates do not grant indexing permission. Share the same gate
 // across metadata, sitemaps and automatically recommended content.
-export function canIndexGuide(guide: Pick<Guide, 'draft' | 'approved'>): boolean {
-  return !guide.draft && guide.approved === true;
+export function canIndexGuide(guide: Pick<Guide, 'draft' | 'approved' | 'searchApproved'>): boolean {
+  return !guide.draft && (guide.approved || guide.searchApproved);
 }
 
 export function getIndexableGuides(): Guide[] {

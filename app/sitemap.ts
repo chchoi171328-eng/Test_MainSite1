@@ -45,8 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   });
 
-  // 가이드 — 검수 게이트: frontmatter approved: true인 것만 sitemap에 포함한다.
-  // (미승인 가이드는 페이지 접근은 가능하되 noindex — 검수 완료 시 approved를 단다)
+  // 상세 페이지 및 목록의 검색 허용 기준과 동일하게 처리한다.
   const guides = getIndexableGuides();
   const news = getAllNewsIssues().filter((n) => !n.draft);
   if (news.length > 0) {
@@ -54,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const guidePages: MetadataRoute.Sitemap = [
-    // 분야별 가이드 목록 — 해당 분야에 승인 가이드가 있을 때만
+    // 분야별 가이드 목록은 검색을 허용한 글이 있을 때만 포함한다.
     ...FIELDS.filter((f) => guides.some((g) => g.field === f)).map((f) => ({
       url: `${SITE_URL}/guides/${f}`,
       changeFrequency: 'monthly' as const,
