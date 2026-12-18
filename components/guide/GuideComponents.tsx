@@ -263,11 +263,11 @@ export function BrandCta({ topic, what }: { topic: string; what: string }) {
       <div className="font-serif text-[19px] text-[#1c1c1c] mb-3.5 break-keep">
         정직하게 말씀드리는 법률 상담
       </div>
-      <p className="text-[15px] text-[#4a4a4a] mb-5 break-keep">
+      <p className="text-[15px] text-[#4a4a4a] md:mb-5 break-keep">
         법무법인 명은 모든 사건을 맡지는 않습니다. 승산 없는 소송은 권하지 않습니다. {topic}, {what}부터
         정직하게 말씀드리겠습니다. 사무소는 경기도 평택시에 있습니다.
       </p>
-      <div className="flex gap-3 flex-wrap">
+      <div className="hidden gap-3 flex-wrap md:flex">
         <CallLink
           location="guide_cta"
           className="bg-brand-dark text-white py-[13px] px-[26px] no-underline text-[14.5px] font-medium rounded-sm hover:bg-black transition-colors"

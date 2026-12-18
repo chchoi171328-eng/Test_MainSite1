@@ -39,7 +39,8 @@ export function MobileActionBar() {
   // 신청 화면은 입력·전송·접수 상태를 아는 Consultation에서 하단 바를 렌더링한다.
   const pathname = usePathname();
   if (pathname === '/consultation') return null;
-  const useApplyLabel = pathname === '/' || pathname === '/fees';
+  const isGuide = /^\/guides\/[^/]+\/[^/]+$/.test(pathname);
+  const useApplyLabel = pathname === '/' || pathname === '/fees' || isGuide;
   return (
     <ActionBar>
       <Link
