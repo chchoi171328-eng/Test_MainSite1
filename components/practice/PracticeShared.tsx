@@ -85,7 +85,7 @@ export function PBody({
 export function SituationList({
   items,
 }: {
-  items: { text: React.ReactNode; grp?: boolean }[];
+  items: { text: React.ReactNode; grp?: boolean; href?: string }[];
 }) {
   return (
     <ul className="max-w-[660px]">
@@ -98,7 +98,15 @@ export function SituationList({
               : 'before:top-[22px]'
           }`}
         >
-          {item.text}
+          {item.href ? (
+            <Link
+              href={item.href}
+              prefetch={false}
+              className="text-brand-dark underline decoration-brand-gold/60 underline-offset-4 after:absolute after:inset-0 hover:decoration-brand-dark focus-visible:outline-offset-4"
+            >
+              {item.text}
+            </Link>
+          ) : item.text}
         </li>
       ))}
     </ul>

@@ -18,15 +18,16 @@ import { getAllCases } from '../../../../lib/cases';
 
 export const revalidate = 300;
 
+const description =
+  '경찰 조사 전 상담부터 조사 동석과 재판까지, 단계별 준비자료와 선임 범위를 안내합니다. 평택에서 대한변호사협회 형사법·민사법 전문분야 등록 변호사가 직접 상담합니다.';
+
 export const metadata: Metadata = {
   title: { absolute: '평택 형사 변호사 | 수사·재판 단계별 대응 | 법무법인 명' },
-  description:
-    '경찰 조사 전부터 재판까지, 지금 단계에서 할 수 있는 것을 안내합니다. 대한변호사협회 등록 형사법·민사법 전문변호사가 직접 상담합니다.',
+  description,
   openGraph: {
-      url: './',
+    url: './',
     title: '평택 형사 변호사 | 수사·재판 단계별 대응 | 법무법인 명',
-    description:
-      '경찰 조사 전부터 재판까지, 지금 단계에서 할 수 있는 것을 안내합니다. 대한변호사협회 등록 형사법·민사법 전문변호사가 직접 상담합니다.',
+    description,
   },
   alternates: { canonical: '/practice/criminal' },
 };
@@ -45,13 +46,19 @@ export default async function CriminalPage() {
       {/* §2 도입 */}
       <PSection>
         <PBody>
-          경찰에서 연락을 받으면 대부분 두 가지가 먼저 떠오릅니다. 전과가 남을까, 직장이나 가족에게
-          알려질까.
+          경찰에서 출석을 요청하면 무슨 일로 부르는지, 혼자 가도 되는지부터 걱정됩니다.
+          연락을 받은 경찰서와 담당자, 출석을 요청받은 날짜를 적어 두세요. 문자나 출석요구서가
+          있다면 상담 때 함께 살펴봅니다.
         </PBody>
         <PBody>
-          결론부터 말씀드리면, 같은 혐의라도 가능한 결과의 폭은 사건마다 다릅니다. 그리고 그 폭은 지금
-          사건이 어느 단계에 있는지, 그 단계에서 무엇을 하는지에 따라 정해집니다. 아래에서 단계별로
-          확인하실 수 있습니다.
+          사기나 횡령 혐의라면 돈이 오간 경위와 거래 자료를, 폭행이나 성범죄 사건이라면 당시 상황과
+          그 전후의 연락 내용을 시간순으로 짚어봅니다. 이미 조사를 받았다면 어떤 질문에 어떻게
+          답했는지도 중요합니다.
+        </PBody>
+        <PBody>
+          조사 전 상담으로 준비할 수 있는 부분과 변호인의 도움이 필요한 부분을 나눠 설명드립니다.
+          조사 동석을 원하시면 예정된 일정을 알려 주세요. 참석 가능 여부와 선임 범위, 비용을
+          미리 안내드립니다.
         </PBody>
         <PBody className="!text-sm !text-[#8a6f4d]">
           범죄 피해를 입어 고소를 준비하고 계신 분은{' '}
@@ -66,14 +73,15 @@ export default async function CriminalPage() {
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
         <SituationList
           items={[
-            { text: '경찰서에서 출석 요구 연락을 받았다' },
-            { text: '음주운전·음주측정거부로 조사를 앞두고 있다' },
+            { text: '경찰서에서 출석 요구 연락을 받았다', href: '/guides/criminal/police-interrogation' },
+            { text: '음주운전·음주측정거부로 조사를 앞두고 있다', href: '/guides/criminal/dui' },
             { text: '다툼이 있었는데 쌍방폭행으로 입건되었다' },
-            { text: '사기 혐의로 고소를 당했다' },
+            { text: '사기 혐의로 고소를 당했다', href: '/guides/criminal/fraud-defense' },
             { text: '가족이 체포되었거나 조사를 받고 있다' },
+            { text: '구속영장이 청구돼 영장실질심사를 앞두고 있다', href: '/guides/criminal/detention-hearing' },
             { text: '경찰에서 공소청(검사)으로 사건이 송치되었다', grp: true },
             { text: '공소청에서 기소되어 재판을 앞두고 있다 (공소장을 받았다)' },
-            { text: '약식명령을 받았는데 정식재판을 청구할지 고민이다' },
+            { text: '약식명령을 받았는데 정식재판을 청구할지 고민이다', href: '/guides/criminal/summary-order' },
           ]}
         />
       </PSection>

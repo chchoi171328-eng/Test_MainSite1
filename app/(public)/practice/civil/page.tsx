@@ -18,15 +18,16 @@ import { getAllCases } from '../../../../lib/cases';
 
 export const revalidate = 300;
 
+const description =
+  '평택에서 대여금·물품대금 회수와 민사소송 방어를 상담합니다. 회수 가능성, 소장이나 지급명령을 받았을 때 확인할 자료와 소송 비용을 안내합니다.';
+
 export const metadata: Metadata = {
   title: { absolute: '평택 민사소송 변호사 | 대여금·채권 회수 | 법무법인 명' },
-  description:
-    '받을 수 있는지부터 확인하는 것이 시작입니다. 소송 전 청구부터 강제집행까지, 회수의 전 과정을 안내합니다.',
+  description,
   openGraph: {
-      url: './',
+    url: './',
     title: '평택 민사소송 변호사 | 대여금·채권 회수 | 법무법인 명',
-    description:
-      '받을 수 있는지부터 확인하는 것이 시작입니다. 소송 전 청구부터 강제집행까지, 회수의 전 과정을 안내합니다.',
+    description,
   },
   alternates: { canonical: '/practice/civil' },
 };
@@ -45,21 +46,23 @@ export default async function CivilPage() {
       {/* §2 도입 */}
       <PSection>
         <PBody>
-          받을 돈이 있는 분들의 고민은 대체로 비슷합니다. 소송까지 가야 하는 일인지, 비용이 배보다
-          배꼽이 되는 것은 아닌지, 이겨도 정작 못 받는 것은 아닌지.
+          빌려준 돈이나 납품대금을 받지 못했을 때는 청구할 금액과 실제로 회수할 수 있는 금액을
+          함께 생각해야 합니다. 소송에 드는 비용과 시간도 그 판단에 들어갑니다.
         </PBody>
         <PBody>
-          결론부터 말씀드리면, 민사 사건은 목적과 방법을 먼저 정하는 것이 순서입니다. 청구할 근거가
-          있는지, 증거로 입증되는지, 그리고 이 소송으로 얻으려는 것이 무엇인지 — 당장의 회수인지,
-          훗날을 위한 판결 확보인지, 원칙적인 대응인지 — 에 따라 진행 방식이 달라집니다. 아래에서
-          단계별로 확인하실 수 있습니다.
+          차용증이나 계약서가 없더라도 이체 내역, 발주서, 납품 기록, 상대방이 지급을 약속한
+          메시지를 살펴볼 수 있습니다. 이미 받은 금액과 상대방의 재산에 관해 알고 계신 내용을
+          알려 주시면 회수 방법과 소송의 실익을 검토합니다.
+        </PBody>
+        <PBody>
+          반대로 청구를 받았다면 상대방이 주장하는 금액 중 어디까지 인정하고 무엇을 다투는지
+          구분합니다. 법원 서류가 도착한 날짜를 적어 두고, 대금을 지급했거나 물품을 반품한
+          기록이 있다면 함께 준비해 주세요.
         </PBody>
         <PBody className="!text-sm !text-[#8a6f4d]">
-          법원에서 소장이나 지급명령서를 받으신 분은{' '}
           <Link href="#sued" className="text-brand-gold font-medium hover:underline">
-            소장을 받으셨다면
+            소장·지급명령을 받았을 때 대응 순서 보기 →
           </Link>
-          에서 바로 확인하실 수 있습니다.
         </PBody>
       </PSection>
 
@@ -67,12 +70,12 @@ export default async function CivilPage() {
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
         <SituationList
           items={[
-            { text: '빌려준 돈을 받지 못하고 있다, 연락이 끊겼다' },
-            { text: '물품대금·용역대금이 계속 미뤄지고 있다' },
+            { text: '빌려준 돈을 받지 못하고 있다, 연락이 끊겼다', href: '/guides/civil/loan-recovery' },
+            { text: '물품대금·용역대금이 계속 미뤄지고 있다', href: '/guides/civil/goods-payment' },
             { text: '계약이 일방적으로 파기되어 손해를 입었다' },
             { text: '보증금·투자금을 돌려받지 못하고 있다' },
-            { text: '법원에서 소장을 받았다', grp: true },
-            { text: '지급명령서를 받았다' },
+            { text: '법원에서 소장이나 지급명령서를 받았다', href: '/guides/civil/when-sued', grp: true },
+            { text: '청구 금액에 이미 지급했거나 합의한 부분이 포함돼 있다' },
           ]}
         />
       </PSection>

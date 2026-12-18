@@ -18,8 +18,8 @@ const retainers: (FeeRow & { note: string })[] = [
 ];
 
 const flatFees: FeeRow[] = [
-  { area: '상속포기', href: '/practice/inheritance', range: '10만 원' },
-  { area: '한정승인', href: '/practice/inheritance', range: '100만 원' },
+  { area: '상속포기', href: '/practice/inheritance#waiver', range: '10만 원' },
+  { area: '한정승인', href: '/practice/inheritance#waiver', range: '100만 원' },
 ];
 
 const advisory = { area: '시간당 자문', href: '/practice/corporate', range: '25만 원' };

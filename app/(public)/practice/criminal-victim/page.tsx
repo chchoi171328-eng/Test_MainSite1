@@ -18,15 +18,16 @@ import { PracticeCases } from '../../../../components/practice/PracticeCases';
 
 export const revalidate = 300;
 
+const description =
+  '평택에서 사기 등 범죄 피해자의 고소대리와 불송치·불기소 대응을 상담합니다. 피해 증거와 합의 제안, 피해금 회수 방법을 함께 검토합니다.';
+
 export const metadata: Metadata = {
   title: { absolute: '형사 고소·피해자 대응 | 평택 법무법인 명' },
-  description:
-    '고소는 접수보다 준비가 중요합니다. 고소 절차의 단계별 권리와, 형사·민사 진행 방식의 판단을 안내합니다.',
+  description,
   openGraph: {
-      url: './',
+    url: './',
     title: '형사 고소·피해자 대응 | 평택 법무법인 명',
-    description:
-      '고소는 접수보다 준비가 중요합니다. 고소 절차의 단계별 권리와, 형사·민사 진행 방식의 판단을 안내합니다.',
+    description,
   },
   alternates: { canonical: '/practice/criminal-victim' },
 };
@@ -48,13 +49,17 @@ export default function CriminalVictimPage() {
       {/* §2 도입 */}
       <PSection>
         <PBody>
-          고소를 생각하는 분들의 고민은 대체로 비슷합니다. 고소해도 되는 일인지, 증거가 부족하지는
-          않은지, 괜히 일만 커지는 것은 아닌지.
+          피해를 입은 뒤 고소를 고민하실 때는 어떤 일이 있었고 그중 무엇을 자료로 확인할 수
+          있는지부터 살펴봅니다. 사기 피해라면 돈을 보내기 전에 상대방이 한 말과 실제 이체 내역을
+          날짜순으로 맞춰 보는 것이 좋습니다.
         </PBody>
         <PBody>
-          결론부터 말씀드리면, 고소는 접수보다 준비가 중요합니다. 고소장의 사실관계 구성과 증거 정리에
-          따라 수사의 방향과 속도가 달라지고, 불송치로 끝날 사건이 송치되기도 합니다. 그리고
-          고소인에게도 단계마다 쓸 수 있는 절차상 권리가 있습니다. 아래에서 확인하실 수 있습니다.
+          상담에서는 고소를 진행할 실익과 증거가 더 필요한 부분을 설명드립니다. 피해금을 돌려받는
+          일이 중요하다면 상대방의 변제 내역과 합의 제안을 확인하고, 민사상 청구도 함께 검토합니다.
+        </PBody>
+        <PBody>
+          이미 불송치나 불기소 통지를 받으셨다면 결정 이유가 적힌 서류와 통지를 받은 날짜,
+          앞서 제출한 자료를 준비해 주세요. 결정에서 어떤 부분을 다퉈볼 수 있을지 살펴봅니다.
         </PBody>
         <PBody className="!text-sm !text-[#8a6f4d]">
           경찰 조사를 받는 입장이시라면{' '}
@@ -69,12 +74,12 @@ export default function CriminalVictimPage() {
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
         <SituationList
           items={[
-            { text: '돈을 보냈는데 연락이 끊겼다, 사기를 당한 것 같다' },
+            { text: '돈을 보냈는데 연락이 끊겼다, 사기를 당한 것 같다', href: '/guides/criminal-victim/fraud-complaint' },
             { text: '폭행·상해 피해를 입었다' },
-            { text: '협박이나 스토킹이 계속되고 있다' },
+            { text: '협박이나 스토킹이 계속되고 있다', href: '/guides/criminal-victim/stalking-victim' },
             { text: '고소를 해야 할지, 해도 되는 일인지 판단이 서지 않는다' },
-            { text: '불송치(혐의없음·각하) 통지를 받았다', grp: true },
-            { text: '가해자 측에서 합의를 제안해 왔다' },
+            { text: '불송치 또는 불기소 통지를 받았다', href: '/guides/criminal-victim/appeal-non-prosecution', grp: true },
+            { text: '가해자 측에서 합의를 제안해 왔다', href: '/guides/criminal-victim/settlement-for-victims' },
           ]}
         />
       </PSection>
