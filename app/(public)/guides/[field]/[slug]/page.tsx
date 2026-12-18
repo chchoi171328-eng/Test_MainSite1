@@ -87,7 +87,6 @@ export default function GuidePage({ params }: { params: { field: string; slug: s
       .map((id) => SMART_TOOLS.find((t) => t.id === id))
       .filter((t): t is (typeof SMART_TOOLS)[number] => Boolean(t))
       .map((t) => ({ label: t.label, tag: '스마트 도구', href: t.href })),
-    { label: '변호사 상담료와 사건별 수임료', tag: '비용 안내', href: '/fees' },
   ];
 
   return (

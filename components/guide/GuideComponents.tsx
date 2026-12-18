@@ -263,11 +263,24 @@ export function BrandCta({ topic, what }: { topic: string; what: string }) {
       <div className="font-serif text-[19px] text-[#1c1c1c] mb-3.5 break-keep">
         정직하게 말씀드리는 법률 상담
       </div>
-      <p className="text-[15px] text-[#4a4a4a] md:mb-5 break-keep">
+      <p className="text-[15px] text-[#4a4a4a] break-keep">
         법무법인 명은 모든 사건을 맡지는 않습니다. 승산 없는 소송은 권하지 않습니다. {topic}, {what}부터
         정직하게 말씀드리겠습니다. 사무소는 경기도 평택시에 있습니다.
       </p>
-      <div className="hidden gap-3 flex-wrap md:flex">
+      <div className="mt-4 border-t border-[#e7e3db] pt-2 text-sm text-brand-dark break-keep">
+        <details>
+          <summary className="cursor-pointer py-2 font-medium">상담 준비자료</summary>
+          <p className="pb-3 leading-relaxed text-[#4a4a4a]">
+            주요 날짜와 궁금한 점을 간단히 적어 두세요. 받은 서류나 관련 메시지가 있다면 상담 때 함께
+            보면서 이야기할 수 있습니다. 자료가 다 모이지 않아도 상담을 신청하실 수 있습니다.
+          </p>
+        </details>
+        <div className="flex flex-wrap gap-x-5 underline underline-offset-4">
+          <Link className="py-2" href="/fees">상담료와 수임료</Link>
+          <Link className="py-2" href="/attorneys/choi-cheolho">최철호 변호사 소개</Link>
+        </div>
+      </div>
+      <div className="mt-5 hidden gap-3 flex-wrap md:flex">
         <CallLink
           location="guide_cta"
           className="bg-brand-dark text-white py-[13px] px-[26px] no-underline text-[14.5px] font-medium rounded-sm hover:bg-black transition-colors"
