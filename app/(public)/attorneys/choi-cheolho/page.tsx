@@ -34,27 +34,33 @@ const TRAINING = [
 const APPOINTMENTS = [
   {
     office: '평택시국제교류재단 외국인 상담센터',
-    role: '전문상담(법률분야) 자문위원',
-    dates: '2024·2025년 위촉, 현 임기 2026. 5. 13. – 2029. 4. 12.',
+    roles: [{ title: '전문상담(법률분야) 자문위원', dates: '2024·2025년 위촉, 현 임기 2026. 5. 13. – 2029. 4. 12.' }],
     href: 'https://www.pief.or.kr/kor/page.do?PAGE=sub02_03',
     source: '상담센터 안내',
   },
   {
     office: '마을변호사',
-    role: '제6·7·8기 위촉 · 제8기 안성시 공도읍·안성1동 담당',
-    dates: '제8기 임기 2026. 8. 1. – 2028. 7. 31.',
+    roles: [{ title: '제6·7·8기 위촉 · 제8기 안성시 공도읍·안성1동 담당', dates: '제8기 임기 2026. 8. 1. – 2028. 7. 31.' }],
     href: 'https://www.moj.go.kr/bbs/moj/117/613175/artclView.do',
     source: '법무부 배정 현황',
   },
   {
-    office: '평택경찰서 수사민원상담센터',
-    role: '전 법률상담 변호사',
-    dates: '2022. 3. – 2025. 3.',
+    office: '평택시',
+    roles: [{ title: '정보공개심의회 위원', dates: '2025년 위촉' }],
+  },
+  {
+    office: '평택경찰서',
+    roles: [
+      { title: '정보공개심의위원회 외부위원', dates: '2024년 5월, 2025년 8월' },
+      { title: '전 수사민원상담센터 법률상담 변호사', dates: '2022. 3. – 2025. 3.' },
+    ],
   },
   {
     office: '경기도안성교육지원청',
-    role: '전 학교폭력대책심의위원회 위원',
-    dates: '2020. 3. – 2022. 2.',
+    roles: [
+      { title: '전 학교폭력대책심의위원회 위원', dates: '2020. 3. – 2022. 2.' },
+      { title: '전 교육공무원 일반징계위원회 위원' },
+    ],
   },
 ];
 
@@ -163,23 +169,35 @@ export default async function AttorneyProfilePage() {
             </div>
           </div>
 
-          <section id="community" className="mb-20 scroll-mt-28 break-keep" aria-labelledby="community-heading">
+          <section id="community" className="mb-12 scroll-mt-28 break-keep" aria-labelledby="community-heading">
             <h2 id="community-heading" className="text-2xl font-serif font-bold text-brand-dark mb-6">평택·안성 지역 활동</h2>
             <dl className="divide-y divide-gray-200 border-y border-gray-200">
               {APPOINTMENTS.map(item => (
                 <div key={item.office} className="grid gap-2 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] md:gap-8">
                   <dt className="font-medium text-brand-dark">{item.office}</dt>
-                  <dd className="text-sm text-gray-700 leading-relaxed">
-                    {item.role}
-                    <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] text-gray-600">
-                      <span>{item.dates}</span>
-                      {item.href && <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-gray-300 underline-offset-4 hover:text-brand-dark">{item.source}<ExternalLink size={12} aria-hidden="true" /></a>}
-                    </div>
+                  <dd className="space-y-3 text-sm text-gray-700 leading-relaxed">
+                    {item.roles.map(role => (
+                      <div key={role.title} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span>{role.title}</span>
+                        {role.dates && <span className="text-[13px] text-gray-600">{role.dates}</span>}
+                      </div>
+                    ))}
+                    {item.href && <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[13px] text-gray-600 underline decoration-gray-300 underline-offset-4 hover:text-brand-dark">{item.source}<ExternalLink size={12} aria-hidden="true" /></a>}
                   </dd>
                 </div>
               ))}
             </dl>
             <CredentialGallery />
+          </section>
+
+          <section className="mb-20 break-keep" aria-labelledby="other-service-heading">
+            <h2 id="other-service-heading" className="mb-4 text-lg font-bold text-brand-dark">그 밖의 공익·위원회 활동</h2>
+            <ul className="space-y-2 text-sm leading-relaxed text-gray-700">
+              <li>수원대학교 교원징계위원회 위원 (2022년 선임)</li>
+              <li>사단법인 소비자와함께 지역변호사위원회 경기지부 운영위원 (2017. 12. – 2019. 12.)</li>
+              <li>서울시 공익변호사단 마을변호사 (2016년 금천구 시흥3동 배정)</li>
+              <li>한국지적재산권변호사협회 국제위원회 위원 (2015·2016년)</li>
+            </ul>
           </section>
 
           {/* Practice Focus */}
