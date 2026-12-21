@@ -1,14 +1,15 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { JudgmentPdf } from './JudgmentPdf';
 
 /**
  * 판결문 문서 카드 + 라이트박스 (CASE_BOARD_BRIEF 작업 4-4)
  *
  * - 데스크톱(>=768px): 클릭 시 페이지 내 오버레이로 표시 (✕·ESC·배경 클릭으로 닫힘)
- * - 모바일(<768px): 오버레이 대신 새 탭 폴백 — 모바일 브라우저의 PDF 인라인 렌더가 불안정
+ * - 모바일에서도 PDF는 직접 표시하고, 이미지는 기존처럼 새 탭에서 연다.
  *
- * 마크업을 항상 <a href>로 두고 데스크톱에서만 preventDefault 하는 구조라
+ * 마크업을 항상 <a href>로 두고 미리보기를 열 때만 preventDefault 하는 구조라
  * (1) SSR/CSR 마크업이 같아 하이드레이션이 안전하고
  * (2) JS가 없으면 새 탭으로 열리는 점진적 향상이 성립한다.
  */
@@ -24,7 +25,7 @@ export function JudgmentDocCard({
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     // 새 탭/새 창 의도(수식키·가운데 클릭)는 브라우저에 맡긴다
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+    if (format === 'pdf' || window.innerWidth >= 768) {
       e.preventDefault();
       setOpen(true);
     }
@@ -77,9 +78,9 @@ export function JudgmentDocCard({
           aria-label="처분 문서 보기"
           onClick={close}
         >
-          <div className="flex items-center justify-between px-5 py-3 text-white/90 shrink-0">
+          <div className="flex items-center justify-between gap-2 px-3 sm:px-5 py-3 text-white/90 shrink-0">
             <span className="text-sm">이 사건의 처분 문서 · 개인정보 마스킹본</span>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 shrink-0">
               <a
                 href={url}
                 target="_blank"
@@ -100,15 +101,10 @@ export function JudgmentDocCard({
             </div>
           </div>
 
-          {/* 이 여백을 클릭하면 닫힌다. 문서 자체(iframe/img)는 전파를 막아 유지된다. */}
+          {/* 바깥 여백을 클릭하면 닫고 문서 영역에서는 열람을 유지한다. */}
           <div className="flex-1 min-h-0 px-4 pb-4">
             {format === 'pdf' ? (
-              <iframe
-                src={url}
-                title="처분 문서"
-                className="w-full h-full bg-white rounded-sm"
-                onClick={(e) => e.stopPropagation()}
-              />
+              <JudgmentPdf key={url} url={url} />
             ) : (
               <div
                 className="w-full h-full overflow-auto bg-white rounded-sm flex items-start justify-center"

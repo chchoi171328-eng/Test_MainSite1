@@ -69,6 +69,12 @@ export function middleware(request: NextRequest) {
     return redirectLegacy(practiceDestination);
   }
 
+  // Search Console에서 확인한, 제목이 주소 뒤에 붙은 링크 하나만 복구한다.
+  const prescription = '/guides/real-estate/acquisitive-prescription';
+  if (pathname === prescription + encodeURIComponent('점유취득시효') || pathname === prescription + '점유취득시효') {
+    return redirectLegacy(prescription);
+  }
+
   // ── 2-1. 구 판례 숫자 ID URL → 새 slug 301 (RESOURCES_STATIC_BRIEF 작업 2) ──
   const precedentMatch = pathname.match(/^\/legal-cases\/(\d+)$/);
   if (precedentMatch) {

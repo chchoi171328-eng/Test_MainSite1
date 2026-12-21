@@ -14,6 +14,7 @@ dist-ssr
 
 # Next.js
 .next/
+/public/pdf.worker.min.mjs
 out/
 next-env.d.ts
 tsconfig.tsbuildinfo
