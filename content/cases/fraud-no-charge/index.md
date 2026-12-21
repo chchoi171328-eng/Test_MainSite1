@@ -4,7 +4,7 @@ list_title: "사기 사건"
 result: "무혐의"
 field: "criminal"
 date: "2026-05-19"
-judgment: "./judgment-masked.pdf"
+judgment: "./decision-redacted.pdf"
 judgment_format: "pdf"
 legacy_id: 49
 ---

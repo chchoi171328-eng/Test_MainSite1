@@ -13,8 +13,6 @@ import {
   PracticeCta,
 } from '../../../../components/practice/PracticeShared';
 import { PracticeResources } from '../../../../components/practice/PracticeResources';
-import { getAllCases } from '../../../../lib/cases';
-import { PracticeCases } from '../../../../components/practice/PracticeCases';
 
 export const revalidate = 300;
 
@@ -42,7 +40,6 @@ const situations = [
 ];
 
 export default function CriminalVictimPage() {
-  const cases = getAllCases();
   return (
     <>
       <PracticeHeader
@@ -145,9 +142,6 @@ export default function CriminalVictimPage() {
       </PSection>
 
       {/* §6 FAQ */}
-      {/* 이 분야의 성공사례 — field 일치 최대 3건(featured 우선), 0건 시 미렌더링 */}
-      <PracticeCases cases={cases} field="criminal-victim" />
-
       <PSection title="자주 묻는 질문" lead="상담 전에 가장 많이 물으시는 것들입니다.">
         <FaqAccordion
           items={[
@@ -183,7 +177,7 @@ export default function CriminalVictimPage() {
         />
       </PSection>
 
-      {/* §7 성공사례 — 피해자 측 사례 태깅 확정 전까지 미표시 (사용자 확정: 숨김) */}
+      {/* §7 고소대리 사례는 성공사례 목록에서만 표시 */}
 
       {/* §8 수임료 */}
       <PSection title="수임료" lead="비용을 처음부터 알려드립니다.">
