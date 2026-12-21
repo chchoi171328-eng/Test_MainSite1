@@ -37,6 +37,9 @@ export interface Guide {
   order: number;
   related: string[];
   tools: string[];
+  /** 글에 맞는 상담 안내가 없으면 공통 문구를 사용한다. */
+  consultationFocus?: string;
+  consultationMaterials?: string;
   /** 주제 태그 — 특화 페이지 연결용 (예: "plant" = 플랜트 특화 페이지 우선 노출) */
   tags: string[];
   /** 세부 페이지 §9에서 우선 노출 */
@@ -148,6 +151,8 @@ export function getAllGuides(): Guide[] {
         order: typeof fm.order === 'number' ? fm.order : Number.MAX_SAFE_INTEGER,
         related: (fm.related as string[]) || [],
         tools: (fm.tools as string[]) || [],
+        consultationFocus: typeof fm.consultationFocus === 'string' ? fm.consultationFocus.trim() : undefined,
+        consultationMaterials: typeof fm.consultationMaterials === 'string' ? fm.consultationMaterials.trim() : undefined,
         tags: (fm.tags as string[]) || [],
         featured: fm.featured === true,
         approved: fm.approved === true,

@@ -174,8 +174,9 @@ export default function GuidePage({ params }: { params: { field: string; slug: s
         <LegalDisclaimer />
         <GuideRelated items={relatedItems} />
         <BrandCta
-          topic={`${FIELD_LABELS[guide.field]} 문제로 고민 중이시라면`}
-          what="지금 상황이 어느 단계인지와 절차의 실익"
+          fieldLabel={FIELD_LABELS[guide.field]}
+          focus={guide.consultationFocus}
+          materials={guide.consultationMaterials}
         />
         <GuideMeta author={guide.author} reviewedAtLabel={reviewedLabel} />
       </div>

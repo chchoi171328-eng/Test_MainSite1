@@ -256,23 +256,28 @@ export function GuideRelated({
   );
 }
 
-/** 브랜드 앵커 CTA — 고정 블록, {상황 한 줄}만 교체 (표준 3-10) */
-export function BrandCta({ topic, what }: { topic: string; what: string }) {
+/** 상담 안내 — 글별 상담 쟁점과 준비자료가 있으면 공통 문구를 대체한다. */
+export function BrandCta({ fieldLabel, focus, materials }: {
+  fieldLabel: string;
+  focus?: string;
+  materials?: string;
+}) {
   return (
     <div className="bg-[#f8f6f2] py-[34px] px-[30px] mt-10 rounded-sm">
       <div className="font-serif text-[19px] text-[#1c1c1c] mb-3.5 break-keep">
         정직하게 말씀드리는 법률 상담
       </div>
       <p className="text-[15px] text-[#4a4a4a] break-keep">
-        법무법인 명은 모든 사건을 맡지는 않습니다. 승산 없는 소송은 권하지 않습니다. {topic}, {what}부터
-        정직하게 말씀드리겠습니다. 사무소는 경기도 평택시에 있습니다.
+        법무법인 명은 모든 사건을 맡지는 않습니다. 승산 없는 소송은 권하지 않습니다.{' '}
+        {focus || `${fieldLabel} 문제로 고민 중이시라면, 지금 상황이 어느 단계인지와 절차의 실익부터 정직하게 말씀드리겠습니다.`}{' '}
+        사무소는 경기도 평택시에 있습니다.
       </p>
       <div className="mt-4 border-t border-[#e7e3db] pt-2 text-sm text-brand-dark break-keep">
         <details>
           <summary className="cursor-pointer py-2 font-medium">상담 준비자료</summary>
           <p className="pb-3 leading-relaxed text-[#4a4a4a]">
-            주요 날짜와 궁금한 점을 간단히 적어 두세요. 받은 서류나 관련 메시지가 있다면 상담 때 함께
-            보면서 이야기할 수 있습니다. 자료가 다 모이지 않아도 상담을 신청하실 수 있습니다.
+            {materials || '주요 날짜와 궁금한 점을 간단히 적어 두세요. 받은 서류나 관련 메시지가 있다면 상담 때 함께 보면서 이야기할 수 있습니다.'}{' '}
+            자료가 다 모이지 않아도 상담을 신청하실 수 있습니다.
           </p>
         </details>
         <Link className="inline-block py-2 underline underline-offset-4" href="/fees">상담료와 수임료</Link>
