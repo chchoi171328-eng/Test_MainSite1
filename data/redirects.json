@@ -3,8 +3,8 @@
   "boards": {
     "notice": {
       "_label": "법률정보 (68건)",
-      "list": "/insights",
-      "postDefault": "/insights",
+      "list": "/legal-info",
+      "postDefault": "/legal-info",
       "posts": {}
     },
     "notice2": {
@@ -33,6 +33,7 @@
     }
   },
   "static": {
+    "/insights": "/legal-info",
     "/sub1_1.php": "/practice/criminal",
     "/sub1_2.php": "/practice/civil",
     "/sub1_3.php": "/practice",
