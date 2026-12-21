@@ -32,6 +32,19 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/divorce' },
 };
 
+const childSupportPath = '/tools#child-support-calculator';
+const situations = [
+  { text: '이혼을 고민 중인데, 아직 확신이 서지 않는다', href: '/guides/divorce/divorce-preparation' },
+  { text: '배우자가 이혼을 요구했거나 법원에서 이혼 소장을 받았다', href: '/guides/divorce/divorce-procedure' },
+  { text: '혼인 중 마련한 집과 대출을 어떻게 나눌지 막막하다', href: '/guides/divorce/property-division' },
+  { text: '아이를 누가 키울지, 양육비를 어떻게 정할지 합의가 안 된다', href: '/guides/divorce/custody-support' },
+  { text: '협의를 해봤지만 같은 얘기만 반복되고 결론이 없다' },
+  { text: '배우자의 외도로 상간자 소송을 고민하고 있다', href: '/guides/divorce/adultery-claim' },
+  { text: '배우자가 재산을 처분하거나 빼돌릴까 걱정된다' },
+  { text: '이혼 후 양육비를 받지 못하고 있다', grp: true },
+  { text: '재산분할·위자료가 이행되지 않고 있다' },
+];
+
 export default async function DivorcePage() {
   const cases = getAllCases();
 
@@ -75,19 +88,7 @@ export default async function DivorcePage() {
 
       {/* §3 이런 상황이라면 */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '이혼을 고민 중인데, 아직 확신이 서지 않는다', href: '/guides/divorce/divorce-preparation' },
-            { text: '배우자가 이혼을 요구했거나 법원에서 이혼 소장을 받았다', href: '/guides/divorce/divorce-procedure' },
-            { text: '혼인 중 마련한 집과 대출을 어떻게 나눌지 막막하다', href: '/guides/divorce/property-division' },
-            { text: '아이를 누가 키울지, 양육비를 어떻게 정할지 합의가 안 된다', href: '/guides/divorce/custody-support' },
-            { text: '협의를 해봤지만 같은 얘기만 반복되고 결론이 없다' },
-            { text: '배우자의 외도로 상간자 소송을 고민하고 있다', href: '/guides/divorce/adultery-claim' },
-            { text: '배우자가 재산을 처분하거나 빼돌릴까 걱정된다' },
-            { text: '이혼 후 양육비를 받지 못하고 있다', grp: true },
-            { text: '재산분할·위자료가 이행되지 않고 있다' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 이혼 절차 타임라인 */}
@@ -160,7 +161,7 @@ export default async function DivorcePage() {
                   부모 양쪽의 소득과 자녀의 나이를 기준으로, 법원의 양육비 산정기준표를 출발점 삼아
                   정해집니다. 대략의 수준은 저희 사이트의{' '}
                   <Link
-                    href="/tools#child-support-calculator"
+                    href={childSupportPath}
                     className="text-brand-gold font-medium hover:underline"
                   >
                     양육비 계산기
@@ -195,7 +196,7 @@ export default async function DivorcePage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="divorce" />
+      <PracticeResources field="divorce" situations={situations} otherLinks={[childSupportPath]} />
 
       {/* §10 CTA */}
       <PracticeCta

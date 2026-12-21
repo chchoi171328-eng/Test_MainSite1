@@ -32,6 +32,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/criminal-victim' },
 };
 
+const situations = [
+  { text: '돈을 보냈는데 연락이 끊겼다, 사기를 당한 것 같다', href: '/guides/criminal-victim/fraud-complaint' },
+  { text: '폭행·상해 피해를 입었다' },
+  { text: '협박이나 스토킹이 계속되고 있다', href: '/guides/criminal-victim/stalking-victim' },
+  { text: '고소를 해야 할지, 해도 되는 일인지 판단이 서지 않는다' },
+  { text: '불송치 또는 불기소 통지를 받았다', href: '/guides/criminal-victim/appeal-non-prosecution', grp: true },
+  { text: '가해자 측에서 합의를 제안해 왔다', href: '/guides/criminal-victim/settlement-for-victims' },
+];
+
 export default function CriminalVictimPage() {
   const cases = getAllCases();
   return (
@@ -72,16 +81,7 @@ export default function CriminalVictimPage() {
 
       {/* §3 이런 상황이라면 */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '돈을 보냈는데 연락이 끊겼다, 사기를 당한 것 같다', href: '/guides/criminal-victim/fraud-complaint' },
-            { text: '폭행·상해 피해를 입었다' },
-            { text: '협박이나 스토킹이 계속되고 있다', href: '/guides/criminal-victim/stalking-victim' },
-            { text: '고소를 해야 할지, 해도 되는 일인지 판단이 서지 않는다' },
-            { text: '불송치 또는 불기소 통지를 받았다', href: '/guides/criminal-victim/appeal-non-prosecution', grp: true },
-            { text: '가해자 측에서 합의를 제안해 왔다', href: '/guides/criminal-victim/settlement-for-victims' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 고소 절차 타임라인 */}
@@ -200,7 +200,7 @@ export default function CriminalVictimPage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="criminal-victim" />
+      <PracticeResources field="criminal-victim" situations={situations} />
 
       {/* §10 CTA */}
       <PracticeCta

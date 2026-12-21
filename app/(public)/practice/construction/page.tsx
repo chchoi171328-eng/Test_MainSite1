@@ -31,6 +31,20 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/construction' },
 };
 
+const situations = [
+  { text: '추가 공사대금·간접비 등 과다한 청구를 받았다', href: '/guides/construction/defending-payment-claim' },
+  { text: '시공사·하도급업체가 대금 증액을 요구하며 공사를 중단해 버렸다' },
+  { text: '공사 지연에 대해 지체상금·손해배상을 청구하려 한다', href: '/guides/construction/delay-damages' },
+  { text: '공사가 완료됐는데 하자가 너무 많다' },
+  { text: '공사를 마쳤는데 공사대금·하도급대금을 받지 못하고 있다', href: '/guides/construction/payment-claim', grp: true },
+  { text: '추가·변경 공사를 했는데 서면 없이 진행되어 정산이 다투어진다', href: '/guides/construction/additional-work-payment' },
+  { text: '상대방이 하자를 이유로 대금 지급을 거절하고 있다' },
+  { text: '정산이 길어지거나 뒤늦게 청구를 받아 공사대금 소멸시효가 걱정된다', href: '/guides/construction/statute-of-limitations' },
+  { text: '설계·감리 용역비를 받지 못하고 있다' },
+  { text: '하자보수나 손해배상 청구를 받았다' },
+  { text: '공사 도중 계약 해지를 통보받아 정산이 필요하다', href: '/guides/construction/termination-settlement' },
+];
+
 export default async function ConstructionPage() {
   const cases = getAllCases();
 
@@ -67,21 +81,7 @@ export default async function ConstructionPage() {
 
       {/* §3 이런 상황이라면 — 발주처·상위업체 그룹 상단 (창끝 우선 배치) */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '추가 공사대금·간접비 등 과다한 청구를 받았다', href: '/guides/construction/defending-payment-claim' },
-            { text: '시공사·하도급업체가 대금 증액을 요구하며 공사를 중단해 버렸다' },
-            { text: '공사 지연에 대해 지체상금·손해배상을 청구하려 한다', href: '/guides/construction/delay-damages' },
-            { text: '공사가 완료됐는데 하자가 너무 많다' },
-            { text: '공사를 마쳤는데 공사대금·하도급대금을 받지 못하고 있다', href: '/guides/construction/payment-claim', grp: true },
-            { text: '추가·변경 공사를 했는데 서면 없이 진행되어 정산이 다투어진다', href: '/guides/construction/additional-work-payment' },
-            { text: '상대방이 하자를 이유로 대금 지급을 거절하고 있다' },
-            { text: '정산이 길어지거나 뒤늦게 청구를 받아 공사대금 소멸시효가 걱정된다', href: '/guides/construction/statute-of-limitations' },
-            { text: '설계·감리 용역비를 받지 못하고 있다' },
-            { text: '하자보수나 손해배상 청구를 받았다' },
-            { text: '공사 도중 계약 해지를 통보받아 정산이 필요하다', href: '/guides/construction/termination-settlement' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 타임라인 — 4단계 */}
@@ -201,7 +201,7 @@ export default async function ConstructionPage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="construction" />
+      <PracticeResources field="construction" situations={situations} />
 
       {/* §10 CTA */}
       <PracticeCta

@@ -32,6 +32,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/criminal' },
 };
 
+const situations = [
+  { text: '경찰서에서 출석 요구 연락을 받았다', href: '/guides/criminal/police-interrogation' },
+  { text: '음주운전·음주측정거부로 조사를 앞두고 있다', href: '/guides/criminal/dui' },
+  { text: '다툼이 있었는데 쌍방폭행으로 입건되었다' },
+  { text: '사기 혐의로 고소를 당했다', href: '/guides/criminal/fraud-defense' },
+  { text: '가족이 체포되었거나 조사를 받고 있다' },
+  { text: '구속영장이 청구돼 영장실질심사를 앞두고 있다', href: '/guides/criminal/detention-hearing' },
+  { text: '경찰에서 공소청(검사)으로 사건이 송치되었다', grp: true },
+  { text: '공소청에서 기소되어 재판을 앞두고 있다 (공소장을 받았다)' },
+  { text: '약식명령을 받았는데 정식재판을 청구할지 고민이다', href: '/guides/criminal/summary-order' },
+];
+
 export default async function CriminalPage() {
   const cases = getAllCases();
 
@@ -71,19 +83,7 @@ export default async function CriminalPage() {
 
       {/* §3 이런 상황이라면 */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '경찰서에서 출석 요구 연락을 받았다', href: '/guides/criminal/police-interrogation' },
-            { text: '음주운전·음주측정거부로 조사를 앞두고 있다', href: '/guides/criminal/dui' },
-            { text: '다툼이 있었는데 쌍방폭행으로 입건되었다' },
-            { text: '사기 혐의로 고소를 당했다', href: '/guides/criminal/fraud-defense' },
-            { text: '가족이 체포되었거나 조사를 받고 있다' },
-            { text: '구속영장이 청구돼 영장실질심사를 앞두고 있다', href: '/guides/criminal/detention-hearing' },
-            { text: '경찰에서 공소청(검사)으로 사건이 송치되었다', grp: true },
-            { text: '공소청에서 기소되어 재판을 앞두고 있다 (공소장을 받았다)' },
-            { text: '약식명령을 받았는데 정식재판을 청구할지 고민이다', href: '/guides/criminal/summary-order' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 타임라인 */}
@@ -173,7 +173,7 @@ export default async function CriminalPage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="criminal" />
+      <PracticeResources field="criminal" situations={situations} />
 
       {/* §10 CTA */}
       <PracticeCta

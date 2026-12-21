@@ -31,6 +31,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/corporate' },
 };
 
+const situations = [
+  { text: '거래처가 물품·용역대금을 주지 않거나, 반대로 과다한 대금 청구를 받았다' },
+  { text: '원사업자로부터 단가인하나 부당한 계약 조건을 요구받고 있다' },
+  { text: '공정거래위원회의 조사 통지를 받았다' },
+  { text: '퇴직한 직원이 임금체불로 노동청에 진정을 냈다', href: '/guides/corporate/wage-complaint-response' },
+  { text: '해고한 직원이 노동위원회에 부당해고 구제신청을 했다', href: '/guides/corporate/dismissal-defense' },
+  { text: '현장에서 중대재해가 발생해 수사가 시작됐다', href: '/guides/corporate/serious-accidents-act' },
+  { text: '상대방이 보내온 계약서에 그대로 서명해도 될지 불안하다', href: '/guides/corporate/contract-review', grp: true },
+  { text: '중요한 거래인데 계약서 없이, 또는 오래된 양식으로 진행하고 있다', href: '/guides/corporate/trade-agreement' },
+  { text: '외국 본사와의 계약·등기 문제를 영어로 처리해야 한다' },
+];
+
 export default async function CorporatePage() {
   const cases = getAllCases();
 
@@ -65,19 +77,7 @@ export default async function CorporatePage() {
 
       {/* §3 이런 상황이라면 — 분쟁 우선 재배열 */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '거래처가 물품·용역대금을 주지 않거나, 반대로 과다한 대금 청구를 받았다' },
-            { text: '원사업자로부터 단가인하나 부당한 계약 조건을 요구받고 있다' },
-            { text: '공정거래위원회의 조사 통지를 받았다' },
-            { text: '퇴직한 직원이 임금체불로 노동청에 진정을 냈다', href: '/guides/corporate/wage-complaint-response' },
-            { text: '해고한 직원이 노동위원회에 부당해고 구제신청을 했다', href: '/guides/corporate/dismissal-defense' },
-            { text: '현장에서 중대재해가 발생해 수사가 시작됐다', href: '/guides/corporate/serious-accidents-act' },
-            { text: '상대방이 보내온 계약서에 그대로 서명해도 될지 불안하다', href: '/guides/corporate/contract-review', grp: true },
-            { text: '중요한 거래인데 계약서 없이, 또는 오래된 양식으로 진행하고 있다', href: '/guides/corporate/trade-agreement' },
-            { text: '외국 본사와의 계약·등기 문제를 영어로 처리해야 한다' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 다루는 일 — 분쟁 우선 재배열, 계약 검토는 보조로 강등 (CORPORATE_PAGE_BRIEF 작업 1) */}
@@ -121,11 +121,7 @@ export default async function CorporatePage() {
               desc: '임금체불 진정으로 노동청 출석요구를 받았을 때, 해고한 직원이 노동위원회에 부당해고 구제신청을 했을 때의 대응입니다. 다툴 사안인지 정리하고 마무리할 사안인지의 판단이 먼저이고, 절차가 시작된 뒤에는 답변서와 자료의 준비가 결과를 좌우합니다.',
               can: (
                 <>
-                  노동청 조사 대응과 노동위원회 심판 대응을 수행합니다. 근로자 측의 임금·퇴직금 청구는{' '}
-                  <Link href="/practice/civil" className="underline hover:text-brand-dark">
-                    민사 소송
-                  </Link>{' '}
-                  분야가 담당합니다 — 같은 사안의 반대편은 맡지 않습니다.
+                  노동청 조사 대응과 노동위원회 심판 대응을 수행합니다. 근로자 측의 임금·퇴직금 청구는 민사 소송 분야가 담당합니다 — 같은 사안의 반대편은 맡지 않습니다.
                 </>
               ),
             },
@@ -244,7 +240,7 @@ export default async function CorporatePage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="corporate" />
+      <PracticeResources field="corporate" situations={situations} />
 
       {/* §10 CTA */}
       <PracticeCta

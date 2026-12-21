@@ -62,21 +62,21 @@ export default function GuidePage({ params }: { params: { field: string; slug: s
   const body = withHeadingIds(guide.body);
   const reviewedLabel = formatReviewedAt(guide.reviewedAt);
 
-  // 함께 보면 좋은 자료 — ① 세부 페이지(항상 첫 항목) ② 같은 분야 가이드 ③ 스마트 도구
-  const relatedGuides = getGuidesByField(guide.field).filter(
-    (g) => canIndexGuide(g) && guide.related.includes(g.slug) && g.slug !== guide.slug
+  // 글 안에서 이미 안내한 자료는 하단 목록에서 다시 추천하지 않는다.
+  const inlineLinks = new Set(
+    Array.from(body.matchAll(/(?:\]\(|href=["'])(\/[^\s)"']+)/g), ([, href]) => href)
   );
-  const isPlantGuide = guide.field === 'construction' && guide.tags.includes('plant');
+  const relatedGuides = getGuidesByField(guide.field)
+    .filter((g) => canIndexGuide(g) && guide.related.includes(g.slug) && g.slug !== guide.slug)
+    .filter((g) => !inlineLinks.has(`/guides/${g.field}/${g.slug}`))
+    .slice(0, 2);
+  const plantPath = '/practice/construction/plant';
+  const showPlant = guide.field === 'construction' && guide.tags.includes('plant') && !inlineLinks.has(plantPath);
   const relatedItems = [
-    ...(isPlantGuide ? [{
-      label: '플랜트·EPC 계약 분쟁 안내',
-      tag: '업무 분야',
-      href: '/practice/construction/plant',
-    }] : []),
     {
-      label: `${FIELD_LABELS[guide.field]} — 업무 분야 안내`,
+      label: showPlant ? '플랜트·EPC 계약 분쟁 안내' : `${FIELD_LABELS[guide.field]} — 업무 분야 안내`,
       tag: '업무 분야',
-      href: `/practice/${guide.field}`,
+      href: showPlant ? plantPath : `/practice/${guide.field}`,
     },
     ...relatedGuides.map((g) => ({
       label: g.listingTitle,
@@ -86,8 +86,9 @@ export default function GuidePage({ params }: { params: { field: string; slug: s
     ...guide.tools
       .map((id) => SMART_TOOLS.find((t) => t.id === id))
       .filter((t): t is (typeof SMART_TOOLS)[number] => Boolean(t))
+      .slice(0, 1)
       .map((t) => ({ label: t.label, tag: '스마트 도구', href: t.href })),
-  ];
+  ].filter((item) => !inlineLinks.has(item.href));
 
   return (
     <>

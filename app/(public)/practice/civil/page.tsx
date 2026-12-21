@@ -32,6 +32,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/civil' },
 };
 
+const situations = [
+  { text: '빌려준 돈을 받지 못하고 있다, 연락이 끊겼다', href: '/guides/civil/loan-recovery' },
+  { text: '물품대금·용역대금이 계속 미뤄지고 있다', href: '/guides/civil/goods-payment' },
+  { text: '계약이 일방적으로 파기되어 손해를 입었다' },
+  { text: '보증금·투자금을 돌려받지 못하고 있다' },
+  { text: '법원에서 소장이나 지급명령서를 받았다', href: '/guides/civil/when-sued', grp: true },
+  { text: '청구 금액에 이미 지급했거나 합의한 부분이 포함돼 있다' },
+];
+
 export default async function CivilPage() {
   const cases = getAllCases();
 
@@ -68,16 +77,7 @@ export default async function CivilPage() {
 
       {/* §3 이런 상황이라면 */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '빌려준 돈을 받지 못하고 있다, 연락이 끊겼다', href: '/guides/civil/loan-recovery' },
-            { text: '물품대금·용역대금이 계속 미뤄지고 있다', href: '/guides/civil/goods-payment' },
-            { text: '계약이 일방적으로 파기되어 손해를 입었다' },
-            { text: '보증금·투자금을 돌려받지 못하고 있다' },
-            { text: '법원에서 소장이나 지급명령서를 받았다', href: '/guides/civil/when-sued', grp: true },
-            { text: '청구 금액에 이미 지급했거나 합의한 부분이 포함돼 있다' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 타임라인 (받을 돈이 있는 분 기준) */}
@@ -190,7 +190,7 @@ export default async function CivilPage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="civil" />
+      <PracticeResources field="civil" situations={situations} />
 
       {/* §10 CTA */}
       <PracticeCta

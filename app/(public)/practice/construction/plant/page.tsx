@@ -31,6 +31,17 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/construction/plant' },
 };
 
+const situations = [
+  { text: '발주처로부터 지체상금(LD)을 부과하겠다는 통보를 받았다' },
+  { text: '공기연장(EOT)을 신청해야 하는데 계약서가 불리하게 작성되어 있는 것 같다', href: '/guides/construction/plant-eot-delay' },
+  { text: '설계변경·추가 작업을 했는데 정산에서 인정받지 못하고 있다' },
+  { text: '클레임 레터를 써야 하는데 적절히 쓰기가 어렵다' },
+  { text: '성능시험 결과를 두고 발주처와 다툼이 생겼다', href: '/guides/construction/plant-performance-guarantee' },
+  { text: '기성·잔금 지급이 밀리고 있다' },
+  { text: '기자재를 납품했는데 검수나 대금 지급이 늦어지고 있다', href: '/guides/construction/plant-equipment-payment' },
+  { text: '해외 발주처의 영문 클레임과 EPC 계약 조건을 검토해야 한다', href: '/guides/construction/plant-epc-contract' },
+];
+
 export default function PlantPage() {
   const cases = getAllCases();
 
@@ -68,18 +79,7 @@ export default function PlantPage() {
 
       {/* §2-1 이런 상황이라면 — 분야 페이지 시그니처 (카피 정본) */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '발주처로부터 지체상금(LD)을 부과하겠다는 통보를 받았다' },
-            { text: '공기연장(EOT)을 신청해야 하는데 계약서가 불리하게 작성되어 있는 것 같다', href: '/guides/construction/plant-eot-delay' },
-            { text: '설계변경·추가 작업을 했는데 정산에서 인정받지 못하고 있다' },
-            { text: '클레임 레터를 써야 하는데 적절히 쓰기가 어렵다' },
-            { text: '성능시험 결과를 두고 발주처와 다툼이 생겼다', href: '/guides/construction/plant-performance-guarantee' },
-            { text: '기성·잔금 지급이 밀리고 있다' },
-            { text: '기자재를 납품했는데 검수나 대금 지급이 늦어지고 있다', href: '/guides/construction/plant-equipment-payment' },
-            { text: '해외 발주처의 영문 클레임과 EPC 계약 조건을 검토해야 한다', href: '/guides/construction/plant-epc-contract' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §3 다루는 분쟁 */}
@@ -265,7 +265,7 @@ export default function PlantPage() {
       </PSection>
 
       {/* 관련 가이드 — 플랜트 태그 우선, 없으면 건설 일반 (지침 작업 3) */}
-      <PracticeResources field="construction" preferTag="plant" />
+      <PracticeResources field="construction" preferTag="plant" situations={situations} />
 
       {/* §6 CTA — 표준 + 변형 문구 */}
       <PracticeCta

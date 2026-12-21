@@ -32,6 +32,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/real-estate' },
 };
 
+const housingEvictionPath = '/guides/real-estate/housing-eviction';
+const commercialEvictionPath = '/guides/real-estate/commercial-eviction';
+const situations = [
+  { text: '임차인이 나가지 않아 상가·주택의 명도가 필요하다', href: '#eviction' },
+  { text: '권리금 회수를 방해받았다' },
+  { text: '공동 소유 부동산을 나누거나 정리하고 싶다', href: '/guides/real-estate/partition-of-property' },
+  { text: '토지 위의 건물·수목·시설물을 두고 다툼이 있다' },
+  { text: '분양권·분양계약 관련 분쟁이 있다', grp: true },
+  { text: '상대방이 매매계약을 이행하지 않거나 계약 해제를 요구한다', href: '/guides/real-estate/sales-contract-termination' },
+  { text: '계약이 끝났는데 보증금을 돌려받지 못하고 있다' },
+];
+
 export default async function RealEstatePage() {
   const cases = getAllCases();
 
@@ -59,17 +71,7 @@ export default async function RealEstatePage() {
 
       {/* §3 이런 상황이라면 */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '임차인이 나가지 않아 상가·주택의 명도가 필요하다', href: '#eviction' },
-            { text: '권리금 회수를 방해받았다' },
-            { text: '공동 소유 부동산을 나누거나 정리하고 싶다', href: '/guides/real-estate/partition-of-property' },
-            { text: '토지 위의 건물·수목·시설물을 두고 다툼이 있다' },
-            { text: '분양권·분양계약 관련 분쟁이 있다', grp: true },
-            { text: '상대방이 매매계약을 이행하지 않거나 계약 해제를 요구한다', href: '/guides/real-estate/sales-contract-termination' },
-            { text: '계약이 끝났는데 보증금을 돌려받지 못하고 있다' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 타임라인 — 4단계 (협의 단계 없음, 실무 반영) */}
@@ -121,10 +123,10 @@ export default async function RealEstatePage() {
             내보내야 오히려 빠릅니다. 점유이전금지가처분을 먼저 하고, 명도소송과 집행으로 마무리합니다.
           </PBody>
           <nav aria-label="명도소송 유형별 안내" className="flex flex-wrap gap-3 mb-5">
-            <Link href="/guides/real-estate/housing-eviction" className="inline-flex items-center min-h-[44px] border border-gray-300 bg-white px-4 text-sm font-medium text-brand-dark hover:border-brand-gold">
+            <Link href={housingEvictionPath} className="inline-flex items-center min-h-[44px] border border-gray-300 bg-white px-4 text-sm font-medium text-brand-dark hover:border-brand-gold">
               주택 명도소송 안내
             </Link>
-            <Link href="/guides/real-estate/commercial-eviction" className="inline-flex items-center min-h-[44px] border border-gray-300 bg-white px-4 text-sm font-medium text-brand-dark hover:border-brand-gold">
+            <Link href={commercialEvictionPath} className="inline-flex items-center min-h-[44px] border border-gray-300 bg-white px-4 text-sm font-medium text-brand-dark hover:border-brand-gold">
               상가 명도소송 안내
             </Link>
           </nav>
@@ -218,7 +220,7 @@ export default async function RealEstatePage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="real-estate" />
+      <PracticeResources field="real-estate" situations={situations} otherLinks={[housingEvictionPath, commercialEvictionPath]} />
 
       {/* §10 CTA */}
       <PracticeCta

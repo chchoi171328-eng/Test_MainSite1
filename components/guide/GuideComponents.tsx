@@ -275,10 +275,7 @@ export function BrandCta({ topic, what }: { topic: string; what: string }) {
             보면서 이야기할 수 있습니다. 자료가 다 모이지 않아도 상담을 신청하실 수 있습니다.
           </p>
         </details>
-        <div className="flex flex-wrap gap-x-5 underline underline-offset-4">
-          <Link className="py-2" href="/fees">상담료와 수임료</Link>
-          <Link className="py-2" href="/attorneys/choi-cheolho">최철호 변호사 소개</Link>
-        </div>
+        <Link className="inline-block py-2 underline underline-offset-4" href="/fees">상담료와 수임료</Link>
       </div>
       <div className="mt-5 hidden gap-3 flex-wrap md:flex">
         <CallLink
@@ -302,7 +299,13 @@ export function BrandCta({ topic, what }: { topic: string; what: string }) {
 export function GuideMeta({ author, reviewedAtLabel }: { author: string; reviewedAtLabel: string }) {
   return (
     <div className="mt-10 pt-[22px] pb-16 border-t border-[#e7e3db] text-[12.8px] text-[#8a8578] leading-[1.95] break-keep">
-      <b className="text-[#5a5548] font-medium">작성 ·</b> {author} 변호사 (법무법인 명, 대한변호사협회
+      <b className="text-[#5a5548] font-medium">작성 ·</b>{' '}
+      {author === '최철호' ? (
+        <Link href="/attorneys/choi-cheolho" className="inline-block py-1 text-[#5a5548] underline underline-offset-4">
+          {author} 변호사
+        </Link>
+      ) : `${author} 변호사`}{' '}
+      (법무법인 명, 대한변호사협회
       등록 형사법·민사법 전문변호사)
       <br />
       <b className="text-[#5a5548] font-medium">검토 ·</b> {reviewedAtLabel} 기준으로 내용을

@@ -33,6 +33,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/practice/inheritance' },
 };
 
+const situations = [
+  { text: '상속 재산을 두고 가족 간 의견이 다르다', href: '/guides/inheritance/estate-division' },
+  { text: '생전에 일부 가족이 재산을 미리 받아갔다' },
+  { text: '받아야 할 몫(유류분)을 받지 못했다', href: '/guides/inheritance/forced-heirship' },
+  { text: '유언장의 내용을 받아들이기 어렵다' },
+  { text: '돌아가신 분에게 빚이 있는 것 같다', href: '#waiver', grp: true },
+  { text: '돌아가신 지 한참 뒤에, 빚 독촉이나 소장을 받았다' },
+];
+
 export default async function InheritancePage() {
   const cases = getAllCases();
 
@@ -68,16 +77,7 @@ export default async function InheritancePage() {
 
       {/* §3 이런 상황이라면 */}
       <PSection title="이런 상황이라면" lead="하나라도 해당된다면, 이 페이지가 도움이 됩니다.">
-        <SituationList
-          items={[
-            { text: '상속 재산을 두고 가족 간 의견이 다르다', href: '/guides/inheritance/estate-division' },
-            { text: '생전에 일부 가족이 재산을 미리 받아갔다' },
-            { text: '받아야 할 몫(유류분)을 받지 못했다', href: '/guides/inheritance/forced-heirship' },
-            { text: '유언장의 내용을 받아들이기 어렵다' },
-            { text: '돌아가신 분에게 빚이 있는 것 같다', href: '#waiver', grp: true },
-            { text: '돌아가신 지 한참 뒤에, 빚 독촉이나 소장을 받았다' },
-          ]}
-        />
+        <SituationList items={situations} />
       </PSection>
 
       {/* §4 상속 분쟁 타임라인 */}
@@ -194,7 +194,7 @@ export default async function InheritancePage() {
         <MoreLink href="/fees">수임료 자세히 보기 →</MoreLink>
       </PSection>
       {/* §9 도구·글 — 가이드 frontmatter와 스마트 도구에서 빌드 시 자동 생성 (지침 작업 5) */}
-      <PracticeResources field="inheritance" />
+      <PracticeResources field="inheritance" situations={situations} />
 
       {/* §10 CTA */}
       <PracticeCta
