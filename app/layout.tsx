@@ -27,14 +27,17 @@ export const metadata: Metadata = {
   },
   // 프리뷰 배포·명시적 차단 시에만 noindex (lib/site.ts ALLOW_INDEXING)
   robots: ALLOW_INDEXING ? { index: true, follow: true } : { index: false, follow: false },
-  // 검색엔진 소유권 인증 — 환경변수 미설정 시 태그 자체가 출력되지 않음
+  // Bing은 공개 소유 확인 태그를 사용하고 Google과 네이버는 기존 환경변수를 유지한다.
   verification: {
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     }),
-    ...(process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION && {
-      other: { 'naver-site-verification': process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION },
-    }),
+    other: {
+      'msvalidate.01': '3ADBF4CE548DD26E88E0AF764B525068',
+      ...(process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION && {
+        'naver-site-verification': process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION,
+      }),
+    },
   },
 };
 
