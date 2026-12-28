@@ -3,13 +3,12 @@
 import { useId, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronRight, X } from 'lucide-react';
-import { trackEvent } from '../lib/analytics';
 
 export function FeeBookingLink() {
   return (
     <Link
       href="/consultation"
-      onClick={() => trackEvent('booking_click')}
+      data-booking-position="fee_page"
       className="inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-[#192536] px-5 text-sm font-bold text-white hover:bg-[#32475d]"
     >
       상담 신청하기 <ArrowRight size={17} aria-hidden="true" />

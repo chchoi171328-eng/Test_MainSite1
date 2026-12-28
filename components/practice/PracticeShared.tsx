@@ -285,6 +285,7 @@ export function PracticeCta({ lead, note }: { lead: React.ReactNode; note?: Reac
           </CallLink>
           <Link
             href="/consultation"
+            data-booking-position="practice_cta"
             className="bg-brand-gold text-white text-sm font-bold py-[13px] px-6 rounded-sm no-underline flex items-center hover:bg-opacity-90 transition-colors"
           >
             온라인 상담 신청

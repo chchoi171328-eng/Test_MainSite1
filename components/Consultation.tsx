@@ -24,7 +24,8 @@ export const Consultation: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'sent' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const [hasStarted, setHasStarted] = useState(false);
+  const hasStarted = useRef(false);
+  const hasInput = useRef(false);
 
   const focusPhone = () => {
     const phone = phoneRef.current;
@@ -34,16 +35,20 @@ export const Consultation: React.FC = () => {
     phone.focus({ preventScroll: true });
   };
 
-  // 상담 양식 시작 이벤트 — 첫 입력 시 1회만 (지침 12단계)
+  // 기존 첫 포커스 기록과 실제 입력 시작을 구분한다.
   const handleFormStart = () => {
-    if (!hasStarted) {
-      setHasStarted(true);
+    if (!hasStarted.current) {
+      hasStarted.current = true;
       trackEvent('consultation_start');
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    if (!hasInput.current && name !== 'website' && value.trim()) {
+      hasInput.current = true;
+      trackEvent('consultation_input');
+    }
 
     if (name === 'phone') {
       // 숫자만 추출

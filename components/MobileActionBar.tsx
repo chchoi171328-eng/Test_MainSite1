@@ -31,10 +31,6 @@ function ActionBar({ children }: { children: React.ReactNode }) {
 const actionClass =
   'flex-1 flex items-center justify-center h-[54px] text-[14.5px] font-semibold tracking-[0.02em]';
 
-function trackBookingClick() {
-  trackEvent('booking_click', { location: 'action_bar' });
-}
-
 export function MobileActionBar() {
   // 신청 화면은 입력·전송·접수 상태를 아는 Consultation에서 하단 바를 렌더링한다.
   const pathname = usePathname();
@@ -45,7 +41,7 @@ export function MobileActionBar() {
     <ActionBar>
       <Link
         href="/consultation"
-        onClick={trackBookingClick}
+        data-booking-position="action_bar"
         className={`${actionClass} ${useApplyLabel ? 'bg-[#d2b18b] text-[#182331]' : 'bg-brand-gold text-white'}`}
       >
         {useApplyLabel ? '상담 신청' : '상담 예약'}
@@ -70,8 +66,8 @@ export function ConsultationActionBar(props: ConsultationActionProps) {
           disabled={props.submitting}
           className={`${actionClass} bg-brand-gold text-brand-dark`}
           onClick={() => {
+            trackEvent('consultation_write_click', { location: 'action_bar' });
             props.onWrite();
-            trackBookingClick();
           }}
         >
           {props.submitting ? '전송 중…' : '신청서 작성'}

@@ -55,7 +55,7 @@ export default function PyeongtaekPage() {
           </p>
           <nav aria-label="방문 전 확인" className="flex flex-wrap gap-x-6 gap-y-3 mb-10 text-sm font-bold text-brand-dark underline underline-offset-4">
             <Link href="/fees">상담료와 사건별 수임료</Link>
-            <Link href="/consultation">상담 신청</Link>
+            <Link href="/consultation" data-booking-position="pyeongtaek_info">상담 신청</Link>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=경기도+평택시+평남로+1029-1" target="_blank" rel="noopener noreferrer">
               구글 지도에서 보기
             </a>
@@ -199,6 +199,7 @@ export default function PyeongtaekPage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/consultation"
+                data-booking-position="pyeongtaek_cta"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-gold text-white font-bold rounded-sm hover:bg-yellow-700 shadow-lg transition-all"
               >
                 온라인 상담 신청 <ArrowRight size={18} />

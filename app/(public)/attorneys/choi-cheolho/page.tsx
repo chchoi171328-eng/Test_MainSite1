@@ -292,6 +292,7 @@ export default async function AttorneyProfilePage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/consultation"
+                data-booking-position="attorney_profile"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-gold text-white font-bold rounded-sm hover:bg-yellow-700 shadow-lg transition-all"
               >
                 온라인 상담 신청 <ArrowRight size={18} />

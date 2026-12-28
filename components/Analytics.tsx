@@ -1,6 +1,7 @@
 'use client';
 
 import { beginPage } from '../lib/analytics-page';
+import { onPublicLinkClick, trackEvent } from '../lib/analytics';
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -15,6 +16,12 @@ export function Analytics({ paths }: { paths: string[] }) {
   const path = usePathname();
   const last = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!GA_ID) return;
+    document.addEventListener('click', onPublicLinkClick, true);
+    return () => document.removeEventListener('click', onPublicLinkClick, true);
+  }, []);
 
   useEffect(() => {
     if (!GA_ID || !path || path === last.current) return;
@@ -36,7 +43,8 @@ export function Analytics({ paths }: { paths: string[] }) {
     }
     // Automatic history tracking is off in the Google tag. Route exactly one
     // sanitized view per navigation to Analytics only.
-    tag('event', 'page_view', { ...page, send_to: GA_ID });
+    trackEvent('page_view');
+    if (path === '/consultation') trackEvent('consultation_view');
     last.current = path;
     setReady(true);
   }, [path, paths]);

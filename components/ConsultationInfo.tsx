@@ -14,7 +14,11 @@ export function ConsultationInfo() {
         type="button"
         aria-haspopup="dialog"
         aria-controls="consultation-info"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          if (!dialog.current || dialog.current.open) return;
+          dialog.current.showModal();
+          trackEvent('fee_info_open');
+        }}
         className="mt-2 inline-flex min-h-11 items-center gap-1 px-3 text-sm text-white underline-offset-4 hover:underline"
       >
         상담료·운영시간
@@ -52,10 +56,8 @@ export function ConsultationInfo() {
           </dl>
           <Link
             href="/consultation"
-            onClick={() => {
-              dialog.current?.close();
-              trackEvent('booking_click');
-            }}
+            data-booking-position="fee_dialog"
+            onClick={() => dialog.current?.close()}
             className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#d2b18b] font-semibold text-[#182331] hover:bg-[#dfc19f]"
           >
             상담 신청하기 <ArrowRight size={16} aria-hidden="true" />

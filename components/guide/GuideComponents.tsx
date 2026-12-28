@@ -291,6 +291,7 @@ export function BrandCta({ fieldLabel, focus, materials }: {
         </CallLink>
         <Link
           href="/consultation"
+          data-booking-position="guide_cta"
           className="border border-brand-dark text-brand-dark py-[13px] px-[26px] no-underline text-[14.5px] rounded-sm hover:bg-brand-dark hover:text-white transition-colors"
         >
           온라인 상담 신청

@@ -8,6 +8,13 @@ type Page = {
 
 type Context = { page: Page; path: string; source: string };
 let current: Context | undefined;
+// Classify the first document only. An in-page jump does not change the landing.
+export function homeEntry(path: string, search: string, hash: string) {
+  if (path !== '/') return undefined;
+  if (hash !== '#situations') return 'top';
+  return new URLSearchParams(search).get('entry') === 'pt1' ? 'choice_test' : 'choice';
+}
+let entry: ReturnType<typeof homeEntry>;
 
 function clickParams(search: string) {
   const query = new URLSearchParams(search);
@@ -55,7 +62,8 @@ export function pageContext(
 
 // Only keep the current page and one previous path in memory, never in a cookie.
 export function beginPage(path: string, paths: readonly string[]) {
-  const { origin, search } = window.location;
+  const { origin, search, hash } = window.location;
+  if (!current) entry = homeEntry(path, search, hash);
   const previous = current ? origin + current.path : document.referrer;
   current = pageContext(path, paths, origin, search, previous);
   return current.page;
@@ -65,6 +73,7 @@ export function eventContext(completed: boolean) {
   if (!current) return {};
   return {
     ...current.page,
+    ...(entry ? { home_entry: entry } : {}),
     ...(completed ? { consult_source_page: current.source } : {}),
   };
 }

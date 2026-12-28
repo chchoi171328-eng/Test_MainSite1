@@ -14,16 +14,36 @@ export function trackEvent(name: string, params?: Record<string, unknown>) {
       const location = params?.location;
       const allowed = ['nav_desktop', 'nav_mobile', 'contact', 'footer', 'action_bar',
         'attorney_profile', 'pyeongtaek_info', 'pyeongtaek_cta', 'service_area',
-        'not_found', 'guide_cta', 'practice_cta'];
+        'not_found', 'guide_cta', 'practice_cta', 'fee_dialog', 'fee_page',
+        'situations', 'content'];
+      const position = typeof location === 'string' && allowed.includes(location)
+        ? location : undefined;
       gtag('event', name, {
         send_to: measurementId,
         ...eventContext(name === 'consult_submit'),
         ...(name === 'call_click' ? { event_category: 'contact' } : {}),
-        ...(typeof location === 'string' && allowed.includes(location) ? { location } : {}),
+        ...(position ? { location: position } : {}),
+        ...(position && name === 'booking_click' ? { booking_position: position } : {}),
       });
     } catch {
       // 측정 실패와 관계없이 방문자의 동작을 계속 처리한다.
     }
+  }
+}
+
+// One capture handler covers Next links rendered by both server and client
+// components. Do not collect the link text, the chosen subject or its URL.
+export function onPublicLinkClick(event: MouseEvent) {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest('a');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  const inChoices = !!link.closest('#situations nav');
+  if (href === '#situations') trackEvent('situation_open');
+  if (inChoices) trackEvent('situation_select');
+  if (href === '/consultation') {
+    const location = inChoices ? 'situations' : link.dataset.bookingPosition || 'content';
+    trackEvent('booking_click', { location });
   }
 }
 
